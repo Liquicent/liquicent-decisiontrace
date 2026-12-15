@@ -1,0 +1,17 @@
+{
+  "name": "decisiontrace",
+  "description": "DecisionTrace for Claude Code: a local, tamper-evident record of why each action was allowed.",
+  "owner": {
+    "name": "Liquicent",
+    "url": "https://decisiontrace.tech"
+  },
+  "plugins": [
+    {
+      "name": "decisiontrace",
+      "source": "./plugins/decisiontrace",
+      "description": "Records why each Claude Code action was allowed, in a local, tamper-evident log you query with dt why.",
+      "category": "observability",
+      "tags": ["audit-trail", "observability", "hooks", "mcp", "local-first"]
+    }
+  ]
+}

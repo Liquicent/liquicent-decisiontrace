@@ -11,6 +11,8 @@
 [![CI](https://github.com/Liquicent/liquicent-decisiontrace/actions/workflows/ci.yml/badge.svg)](https://github.com/Liquicent/liquicent-decisiontrace/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-read-2BB3A3)](https://liquicent.github.io/liquicent-decisiontrace/)
 
+<!-- mcp-name: io.github.Liquicent/decisiontrace -->
+
 **Record *why* your AI made a decision, at the moment it's made — then ask `dt why` later.**
 
 Logs tell you *what* an agent did. DecisionTrace records *why it was allowed to*: what it
@@ -82,7 +84,8 @@ uv run dt why "$(uv run dt log -n 1 | awk '{print $3}')"
 | You use | Do this | Guide |
 |---|---|---|
 | Claude Code | `dt install claude-code` | [docs/adapters/claude-code.md](docs/adapters/claude-code.md) |
-| Claude Desktop, Cursor, any MCP client | `dt install claude-desktop` / `dt install cursor` | [docs/adapters/mcp.md](docs/adapters/mcp.md) |
+| Claude Code, as a plugin | `/plugin marketplace add Liquicent/liquicent-decisiontrace`, then `/plugin install decisiontrace@decisiontrace` | [docs/adapters/claude-code.md](docs/adapters/claude-code.md#as-a-claude-code-plugin) |
+| Claude Desktop, Cursor, any MCP client | `dt install claude-desktop` / `dt install cursor`, or `uvx liquicent-decisiontrace` as the server command | [docs/adapters/mcp.md](docs/adapters/mcp.md) |
 | Claude.ai / ChatGPT workspaces, a whole team | `dt mcp --http` on your own server | [docs/adapters/self-hosted-mcp.md](docs/adapters/self-hosted-mcp.md) |
 | Anthropic or OpenAI SDK | `client = dt.wrap(client)` | [docs/adapters/sdk.md](docs/adapters/sdk.md) |
 | OpenTelemetry GenAI spans | `dt ingest-otel`, point your exporter at it | [docs/adapters/otel.md](docs/adapters/otel.md) |
@@ -125,7 +128,7 @@ reveals. Liquicent learns.*
 
 ## Status
 
-0.1.0 on PyPI, alpha. Docs: <https://liquicent.github.io/liquicent-decisiontrace/>.
+0.1.1 on PyPI, alpha. Docs: <https://liquicent.github.io/liquicent-decisiontrace/>.
 Built in the open: [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md),
 [docs/progress-log.md](docs/progress-log.md), [CHANGELOG.md](CHANGELOG.md).
 

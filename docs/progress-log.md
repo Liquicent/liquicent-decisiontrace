@@ -414,3 +414,21 @@ Liquicent (phase 3) start in private repos and read this store.
 - This closes the "Waiting on Praveen" list in the entry above.
 - Next: the demo GIF (`vhs docs/demo.tape`) and starter issues are still open. Discussions
   has no welcome post yet.
+
+
+## 2026-12-15 — Packaging for MCP directories and the Claude Code plugin system
+
+- 0.1.1 (no change to recording): `uvx liquicent-decisiontrace` starts the stdio MCP server,
+  and `dt-hook` runs the Claude Code hook.
+- MCP Registry: `server.json` as `io.github.Liquicent/decisiontrace`, the `mcp-name:` line in
+  the README (checked on PyPI), and a `mcp-registry` job in `release.yml` that publishes after
+  PyPI with GitHub OIDC (no secret).
+- Claude Code plugin in `plugins/decisiontrace/` (the same hook events as
+  `dt install claude-code`, pinned with `uvx`, a session-start `dt init`, the MCP server), with
+  `.claude-plugin/marketplace.json` making the repo its marketplace. `claude plugin validate`
+  passes for both; the plugin directory wants a square PNG icon before the first submission.
+- `Dockerfile` (stdio server, registry label) and `glama.json` for Glama and the Docker catalog.
+  Not built here (no Docker daemon in this session).
+- `tests/test_distribution.py` keeps all of these in step with the package version.
+- Waiting on Praveen: merge, tag `v0.1.1`, add the plugin icon, then submit to Glama and the
+  Claude plugin directory.

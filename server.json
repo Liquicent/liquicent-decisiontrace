@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Liquicent/decisiontrace",
+  "title": "DecisionTrace",
+  "description": "Records why an AI agent was allowed to act, in a local, tamper-evident decision log.",
+  "version": "0.1.1",
+  "websiteUrl": "https://decisiontrace.tech",
+  "repository": {
+    "url": "https://github.com/Liquicent/liquicent-decisiontrace",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "liquicent-decisiontrace",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

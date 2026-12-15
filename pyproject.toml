@@ -1,6 +1,6 @@
 [project]
 name = "liquicent-decisiontrace"
-version = "0.1.0"
+version = "0.1.1"
 description = "Record why your AI made a decision, at the moment it's made. Local-first, tamper-evident decision traces."
 readme = "README.md"
 license = "Apache-2.0"
@@ -32,6 +32,10 @@ Issues = "https://github.com/Liquicent/liquicent-decisiontrace/issues"
 
 [project.scripts]
 dt = "decisiontrace.cli:app"
+# The MCP server over stdio, so `uvx liquicent-decisiontrace` starts it (MCP Registry convention).
+liquicent-decisiontrace = "decisiontrace.mcp_server:main"
+# The Claude Code hook, for the plugin's `uvx --from liquicent-decisiontrace==X dt-hook`.
+dt-hook = "decisiontrace.adapters.claude_code.hook:main"
 
 [project.optional-dependencies]
 embeddings = [

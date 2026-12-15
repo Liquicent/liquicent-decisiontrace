@@ -25,6 +25,17 @@ limit?"* — the model calls `recall` and answers with the past decision, who wa
 limit and why.
 
 To print the JSON for any other MCP client: `dt mcp --config cursor`.
+
+Without installing anything first, any MCP client that runs commands can start the server
+with `uvx liquicent-decisiontrace` (needs [uv](https://docs.astral.sh/uv/)):
+
+```json
+{ "mcpServers": { "decisiontrace": { "command": "uvx", "args": ["liquicent-decisiontrace"] } } }
+```
+
+The server is listed in the official MCP Registry as `io.github.Liquicent/decisiontrace`
+(`server.json` at the repository root), and the repository's `Dockerfile` runs the same
+stdio server in a container for directories that inspect servers that way.
 Remove with `dt uninstall claude-desktop` / `dt uninstall cursor`.
 
 ## Example `recall` result
