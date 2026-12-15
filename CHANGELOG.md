@@ -8,6 +8,18 @@ All notable changes to this project are documented here. The schema has its own 
 
 Nothing yet.
 
+## 0.1.1 — 2026-12-15
+
+Packaging for MCP directories and the Claude Code plugin system. No change to recording.
+
+- `uvx liquicent-decisiontrace` starts the MCP server over stdio (new `liquicent-decisiontrace`
+  command), and `dt-hook` runs the Claude Code hook (used by the plugin).
+- MCP Registry: `server.json` as `io.github.Liquicent/decisiontrace`, the ownership line in the
+  README, and a release step that publishes to the registry after PyPI.
+- Claude Code plugin in `plugins/decisiontrace/` (hooks, session-start `dt init`, MCP server),
+  with this repository as its marketplace: `/plugin marketplace add Liquicent/liquicent-decisiontrace`.
+- `Dockerfile` (stdio MCP server) and `glama.json`, for directories that build and inspect servers.
+
 ## 0.1.0 — 2026-11-07
 
 First public release, on PyPI as `liquicent-decisiontrace`.

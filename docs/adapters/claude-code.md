@@ -23,6 +23,23 @@ dt show <id>
 Remove with `dt uninstall claude-code` (your recorded decisions are kept). Existing hooks
 and settings are preserved; a backup is written next to the settings file.
 
+## As a Claude Code plugin
+
+The same hooks also ship as a Claude Code plugin, for people who install from `/plugin`:
+
+```text
+/plugin marketplace add Liquicent/liquicent-decisiontrace
+/plugin install decisiontrace@decisiontrace
+```
+
+The plugin needs [uv](https://docs.astral.sh/uv/). Its hooks run a pinned release with
+`uvx --from liquicent-decisiontrace==<version> dt-hook`, a session-start hook runs `dt init`
+if the store is missing, and it adds the MCP server (`record`, `recall`, `outcome`). `uvx`
+adds a few tens of milliseconds to each event compared with `dt install claude-code`. Use
+one or the other: with both, every event is recorded twice. The plugin lives in
+`plugins/decisiontrace/`, and `.claude-plugin/marketplace.json` makes this repository its
+marketplace.
+
 ## How it works
 
 1. A hook (`python -I -S …/hook.py`) runs on `UserPromptSubmit`, `PreToolUse`,
