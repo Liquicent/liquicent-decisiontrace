@@ -31,15 +31,17 @@ Pick the tool you already use:
 
 | You use | Run this | What happens |
 |---|---|---|
-| Claude Code | `dt install claude-code` | Hooks record every decision in every project; `--scope project` records only this repo |
-| Claude Desktop | `dt install claude-desktop` | Adds the DecisionTrace MCP server: Claude can record, recall and log outcomes |
+| Claude Code | `dt install claude-code` | Hooks record every decision in every project, and the MCP server lets Claude log rules, exceptions and approvals on its own; `--scope project` records only this repo |
+| Claude Desktop | `dt install claude-desktop` | Adds the DecisionTrace MCP server: Claude records, recalls and logs outcomes on its own |
 | Cursor | `dt install cursor` | The same, for Cursor |
 | Your own Python agent | `client = dt.wrap(anthropic.Anthropic())` | Each tool-use loop becomes one decision; `openai.OpenAI()` and the async clients work too |
 | An agent already traced with OpenTelemetry | `dt ingest-otel` | GenAI spans become decisions, with no code change |
 | A team on Claude.ai, ChatGPT or Claude Code | A self-hosted server | One connector URL for everyone; see [section 7](#7-teams-one-shared-server) |
 
-Then work as usual. `dt uninstall claude-code` (or `claude-desktop`, `cursor`) stops
-recording; decisions already recorded are kept.
+Then work as usual. You don't add a prompt or a custom instruction: logging is automatic
+from the next session. `dt auto off` stops Claude from logging decisions on its own (hooks
+still record tool calls), and `dt auto on` turns it back on. `dt uninstall claude-code`
+(or `claude-desktop`, `cursor`) stops recording; decisions already recorded are kept.
 
 ### In your own code
 

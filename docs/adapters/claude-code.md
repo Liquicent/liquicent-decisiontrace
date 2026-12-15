@@ -13,15 +13,37 @@ dt install claude-code --scope project   # this repo, committed (.claude/setting
 dt install claude-code --scope local     # this repo, just you (.claude/settings.local.json)
 ```
 
-Work as usual, then:
+Restart Claude Code, then work as usual: there is no prompt to add. The install also adds
+the DecisionTrace MCP server for the same scope (`~/.claude.json` for `user`, the project's
+`.mcp.json` for `project`, this project's entry in `~/.claude.json` for `local`, as
+`claude mcp add` would), and a `SessionStart` hook tells Claude to log decisions that
+involve a rule, limit, exception, approval or a choice between options with its `record`
+tool, on its own. `--no-mcp` installs the hooks only. Then:
 
 ```bash
 dt log
 dt show <id>
 ```
 
-Remove with `dt uninstall claude-code` (your recorded decisions are kept). Existing hooks
-and settings are preserved; a backup is written next to the settings file.
+Remove with `dt uninstall claude-code` (your recorded decisions are kept); it takes out the
+hooks and the MCP server entry. Existing hooks, servers and settings are preserved; a backup
+is written next to each file changed.
+
+## Automatic logging, and turning it off
+
+Automatic logging is on by default. Two things make it work with nothing for you to do:
+
+1. **Hooks** record every turn (prompt, tools, permissions, approvals, git state). This
+   needs no help from the model and is always on while the hooks are installed.
+2. **A note at session start.** On `SessionStart` (start, resume, `/clear`, compaction) the
+   hook prints a short note that Claude Code adds to Claude's context: when a decision with a
+   rule, exception, approval or a choice between options is settled, call `record` without
+   being asked, and `recall` before such a decision. The MCP server's own instructions and
+   tool descriptions say the same. This replaces the custom prompt people used to add.
+
+To turn the second part off, run `dt auto off` (or set `DT_AUTO_RECORD=0` where Claude
+Code runs). The note is no longer printed, and the MCP tools wait to be asked. `dt auto on`
+turns it back on. To stop everything, `dt uninstall claude-code`.
 
 ## As a Claude Code plugin
 
@@ -34,7 +56,8 @@ The same hooks also ship as a Claude Code plugin, for people who install from `/
 
 The plugin needs [uv](https://docs.astral.sh/uv/). Its hooks run a pinned release with
 `uvx --from liquicent-decisiontrace==<version> dt-hook`, a session-start hook runs `dt init`
-if the store is missing, and it adds the MCP server (`record`, `recall`, `outcome`). `uvx`
+if the store is missing and prints the automatic-logging note, and it adds the MCP server
+(`record`, `recall`, `outcome`). Nothing else to set up; `dt auto off` works the same way. `uvx`
 adds a few tens of milliseconds to each event compared with `dt install claude-code`. Use
 one or the other: with both, every event is recorded twice. The plugin lives in
 `plugins/decisiontrace/`, and `.claude-plugin/marketplace.json` makes this repository its
@@ -42,6 +65,8 @@ marketplace.
 
 ## How it works
 
+1. On `SessionStart` the same hook prints the automatic-logging note (unless `dt auto off`)
+   and records nothing.
 1. A hook (`python -I -S …/hook.py`) runs on `UserPromptSubmit`, `PreToolUse`,
    `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`,
    `SubagentStart`, `SubagentStop`, `Stop`, `StopFailure` and `SessionEnd`.

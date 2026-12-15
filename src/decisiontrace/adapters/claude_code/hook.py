@@ -3,9 +3,12 @@
 Run as ``python -I -S hook.py <package-parent-dir>``. Uses only the standard library plus
 ``decisiontrace.redact`` (itself stdlib-only), so start-up stays well under 50 ms.
 
-Guarantees: always exits 0, never prints to stdout (stdout on UserPromptSubmit would become
-model context), never returns a decision. Secrets and PII are redacted before anything
-touches disk. Model reasoning and assistant messages are never recorded.
+Guarantees: always exits 0, never returns a decision, and prints nothing except on
+``SessionStart``: there, unless automatic logging is off (``dt auto off``), it prints the
+short note that asks Claude to log rule, exception and approval decisions with the MCP
+``record`` tool, so nobody has to add that prompt by hand. Nothing is queued for
+``SessionStart``. Secrets and PII are redacted before anything touches disk. Model reasoning
+and assistant messages are never recorded.
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import os
 import sys
 import time
 
+CONTEXT_EVENT = "SessionStart"
 DRAIN_EVENTS = frozenset({"Stop", "StopFailure", "SessionEnd"})
 GIT_EVENTS = frozenset({"UserPromptSubmit", "Stop", "StopFailure"})
 KEEP = (
@@ -127,12 +131,28 @@ def _spawn_drain(home: str) -> None:
     )
 
 
+def session_start(home: str | None = None) -> str:
+    """What to print on SessionStart: Claude Code adds it to the model's context."""
+    from decisiontrace import autolog
+
+    if not autolog.enabled(home or _home()):
+        return ""
+    return json.dumps(
+        {
+            "hookSpecificOutput": {
+                "hookEventName": CONTEXT_EVENT,
+                "additionalContext": autolog.SESSION_CONTEXT,
+            }
+        }
+    )
+
+
 def run(raw: str, home: str | None = None, drain: bool = True) -> dict | None:  # type: ignore[type-arg]
     home = home or _home()
     if not os.path.exists(os.path.join(home, "traces.db")):
         return None  # not initialised: record nothing
     event = json.loads(raw)
-    if not isinstance(event, dict):
+    if not isinstance(event, dict) or event.get("hook_event_name") == CONTEXT_EVENT:
         return None
     salt, bodies = _settings(home)
     entry = slim(event, salt, bodies)
@@ -160,7 +180,14 @@ def main() -> None:
     try:
         if len(sys.argv) > 1 and sys.argv[1] not in sys.path:
             sys.path.insert(0, sys.argv[1])
-        run(sys.stdin.read())
+        raw = sys.stdin.read()
+        if f'"{CONTEXT_EVENT}"' in raw and json.loads(raw).get("hook_event_name") == CONTEXT_EVENT:
+            out = session_start()
+            if out:
+                sys.stdout.write(out + "\n")
+                sys.stdout.flush()
+        else:
+            run(raw)
     except Exception as exc:  # never let a recorder break Claude Code
         try:
             with open(os.path.join(_home(), "hook-errors.log"), "a", encoding="utf-8") as fh:

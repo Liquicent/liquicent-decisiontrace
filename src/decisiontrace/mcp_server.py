@@ -2,7 +2,9 @@
 
 Tools (shown to clients as ``decisiontrace`` → ``record`` / ``recall`` / ``outcome``):
 
-* ``record``  -- write a decision for clients that have no hooks (Claude Desktop, Cursor, …)
+* ``record``  -- write a decision with its rules, exceptions, rejected options and approvals;
+  by default the model is told to call it on its own (``dt auto off`` makes it wait to be
+  asked), so no custom prompt is needed
 * ``recall``  -- "have we decided something like this before?" → precedents with their
   rule / exception / approval path, not just text
 * ``outcome`` -- attach what happened to a past decision
@@ -20,20 +22,15 @@ from typing import Any, Literal
 from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel, Field
 
+from decisiontrace import autolog
 from decisiontrace.config import init_home, load_config
 from decisiontrace.ids import new_ulid
 from decisiontrace.model import SCHEMA_VERSION, DecisionTrace
 from decisiontrace.recall.precedent import precedent_view, search, similar
 from decisiontrace.store import Store, StoreError
 
-INSTRUCTIONS = """\
-DecisionTrace keeps a local, tamper-evident record of decisions and why they were made.
-- Before deciding something that involves a rule, a limit, an exception or an approval,
-  call `recall` with a short description to see how similar cases were handled.
-- After such a decision is made, call `record` with the rules checked, any exception and
-  who granted it, options rejected, and who approved.
-- When you learn how a past decision turned out, call `outcome`.
-Never put secrets or your own reasoning into these tools; record facts only."""
+# What the server tells clients depends on whether automatic logging is on (the default).
+INSTRUCTIONS = autolog.AUTO_INSTRUCTIONS
 
 _ULIDISH = re.compile(r"^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{6,26}$")
 
@@ -240,22 +237,32 @@ TOOLS = ("record", "recall", "outcome")
 
 
 def build_server(
-    tools: tuple[str, ...] | list[str] = TOOLS, client_name: str = "mcp", local_user: bool = True
+    tools: tuple[str, ...] | list[str] = TOOLS,
+    client_name: str = "mcp",
+    local_user: bool = True,
+    auto_record: bool | None = None,
 ) -> MCPServer:
     """The MCP server. ``tools`` limits what is exposed (e.g. no ``recall`` on a shared server);
-    ``local_user=False`` for a shared server: decisions are not attributed to its OS account."""
+    ``local_user=False`` for a shared server: decisions are not attributed to its OS account.
+    ``auto_record`` (default: the store's setting, on unless ``dt auto off``) makes the
+    instructions and tool descriptions ask the model to log decisions without a prompt."""
     unknown = set(tools) - set(TOOLS)
     if unknown:
         raise ValueError(
             f"unknown tool(s): {', '.join(sorted(unknown))}; choose from {', '.join(TOOLS)}"
         )
-    server = MCPServer(name="decisiontrace", title="DecisionTrace", instructions=INSTRUCTIONS)
+    auto = load_config().auto_record if auto_record is None else auto_record
+    server = MCPServer(
+        name="decisiontrace", title="DecisionTrace", instructions=autolog.instructions(auto)
+    )
 
     if "record" in tools:
 
         @server.tool(
             name="record",
-            description="Record a decision: rules checked, exceptions, rejected options, approvals.",
+            description=(
+                autolog.AUTO_RECORD_DESCRIPTION if auto else autolog.MANUAL_RECORD_DESCRIPTION
+            ),
         )
         def record(
             intent: str,
@@ -293,7 +300,9 @@ def build_server(
 
         @server.tool(
             name="recall",
-            description="Find how similar decisions were handled before (rules, exceptions, approvals, outcome).",
+            description=(
+                autolog.AUTO_RECALL_DESCRIPTION if auto else autolog.MANUAL_RECALL_DESCRIPTION
+            ),
         )
         def recall(query: str, limit: int = 5, kind: str | None = None) -> dict[str, Any]:
             """`query` is a description ('refund over the limit') or a decision id to find precedents for."""

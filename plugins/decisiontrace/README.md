@@ -25,7 +25,10 @@ If you already set DecisionTrace up with `dt install claude-code`, run
 - **Hooks** on prompts, tool calls, permission requests and denials, subagents and session
   end. Each one appends a redacted line to a local queue and exits; it never blocks a tool,
   never prints to the model and never returns a decision.
-- **A session-start hook** creates the local store (`~/.decisiontrace`) if it is missing.
+- **A session-start hook** creates the local store (`~/.decisiontrace`) if it is missing,
+  and adds a short note to Claude's context so it logs decisions with rules, exceptions and
+  approvals through `record` on its own. There is no prompt for you to add. To turn that
+  part off, run `dt auto off` (or set `DT_AUTO_RECORD=0`).
 - **An MCP server** with three tools: `record`, `recall` (find similar past decisions) and
   `outcome`.
 

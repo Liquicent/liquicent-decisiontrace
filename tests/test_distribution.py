@@ -94,15 +94,21 @@ def test_plugin_hooks_match_dt_install() -> None:
     assert set(hooks) == set(EVENTS) | {"SessionStart"}
     for event, groups in hooks.items():
         (group,) = groups
+        if event == "SessionStart":
+            # One handler creates the store silently (its stdout would become model context);
+            # the other prints the note that turns on automatic decision logging.
+            init, note = group["hooks"]
+            assert "matcher" not in group
+            for handler in (init, note):
+                assert f"--from liquicent-decisiontrace=={version} " in handler["command"]
+            assert "dt init >/dev/null 2>&1" in init["command"]
+            assert note["command"].endswith(" dt-hook")
+            continue
         (handler,) = group["hooks"]
         assert handler["type"] == "command"
         assert f"--from liquicent-decisiontrace=={version} " in handler["command"]
-        if event == "SessionStart":
-            # stdout from a SessionStart hook would become model context
-            assert "dt init >/dev/null 2>&1" in handler["command"]
-        else:
-            assert handler["command"].endswith(" dt-hook")
-            assert group.get("matcher") == ("*" if event in TOOL_EVENTS else None)
+        assert handler["command"].endswith(" dt-hook")
+        assert group.get("matcher") == ("*" if event in TOOL_EVENTS else None)
 
 
 def test_plugin_readme_is_long_enough_for_the_directory() -> None:

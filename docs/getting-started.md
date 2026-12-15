@@ -31,6 +31,12 @@ dt install claude-desktop   # MCP server for Claude Desktop
 dt install cursor           # MCP server for Cursor
 ```
 
+That's all. Restart the app and decisions are logged automatically: tool calls by hooks
+(Claude Code), and decisions that involve a rule, a limit, an exception, an approval or a
+choice between options by Claude itself, through the DecisionTrace `record` tool. You don't
+add any prompt or instruction. To stop the automatic part, run `dt auto off`
+(`dt auto on` turns it back on); to stop everything, `dt uninstall <app>`.
+
 In Python: `client = dt.wrap(anthropic.Anthropic())` — see [SDK adapter](adapters/sdk.md).
 
 ## 3. Recall

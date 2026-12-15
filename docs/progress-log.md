@@ -432,3 +432,17 @@ Liquicent (phase 3) start in private repos and read this store.
 - `tests/test_distribution.py` keeps all of these in step with the package version.
 - Waiting on Praveen: merge, tag `v0.1.1`, add the plugin icon, then submit to Glama and the
   Claude plugin directory.
+
+
+## 2026-12-15 — Automatic decision logging by default
+
+- Cause: hooks recorded Claude Code turns, but rule / exception / approval decisions only
+  reached the store when the model called MCP `record`, and nothing told it to except
+  advisory server instructions. `dt install claude-code` did not add the MCP server at all.
+  Users had to add a custom prompt ("record it in DecisionTrace").
+- Now on by default on every path: MCP instructions and tool descriptions ask for logging
+  without a prompt; `dt install claude-code` registers the MCP server for its scope and adds a
+  `SessionStart` hook whose note goes into Claude's context; the plugin prints the same note.
+- Off switch: `dt auto off|on` (`[capture] auto_record`), `DT_AUTO_RECORD=0|1` wins. Hooks keep
+  recording either way. `dt uninstall claude-code` removes hooks and the MCP entry.
+- Part of 0.1.1, still untagged. Waiting on Praveen: review and merge the PR, then tag `v0.1.1`.
