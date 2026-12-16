@@ -23,7 +23,8 @@ dt version                     # check it works
 `uv tool install liquicent-decisiontrace` works instead of pipx. Inside a project's
 virtual environment, plain `pip install liquicent-decisiontrace` works too; outside one,
 Debian, Ubuntu and Homebrew Python refuse it with "externally-managed-environment".
-Upgrade later with `pipx upgrade liquicent-decisiontrace`.
+To upgrade later, follow [Upgrading](upgrading.md): for some setups `pipx upgrade` alone
+is not enough.
 
 ## 2. Start recording
 

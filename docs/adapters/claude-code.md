@@ -29,6 +29,12 @@ Remove with `dt uninstall claude-code` (your recorded decisions are kept); it ta
 hooks and the MCP server entry. Existing hooks, servers and settings are preserved; a backup
 is written next to each file changed.
 
+## Upgrading from 0.1.0
+
+Run `pipx upgrade liquicent-decisiontrace`, then `dt install claude-code` again (same
+`--scope`), then restart Claude Code. The upgrade alone does not add the MCP server or the
+session-start note. See [Upgrading](../upgrading.md).
+
 ## Automatic logging, and turning it off
 
 Automatic logging is on by default. Two things make it work with nothing for you to do:

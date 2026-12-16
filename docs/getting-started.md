@@ -19,7 +19,8 @@ pipx ensurepath            # then open a new terminal
 ```
 
 In a project's virtual environment, `pip install liquicent-decisiontrace` works as usual.
-Upgrade later with `pipx upgrade liquicent-decisiontrace`.
+To upgrade later, follow [Upgrading](upgrading.md): for some setups `pipx upgrade` alone
+is not enough.
 
 ## 2. Record
 
