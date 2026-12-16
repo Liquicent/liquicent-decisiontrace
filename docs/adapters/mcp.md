@@ -44,6 +44,10 @@ The server is listed in the official MCP Registry as `io.github.Liquicent/decisi
 stdio server in a container for directories that inspect servers that way.
 Remove with `dt uninstall claude-desktop` / `dt uninstall cursor`.
 
+To upgrade: after `pipx upgrade liquicent-decisiontrace`, restart the app. With `uvx`,
+write `liquicent-decisiontrace@latest` in `args` (or run `uvx --refresh liquicent-decisiontrace`
+once), because `uvx` otherwise keeps using the version it cached. See [Upgrading](../upgrading.md).
+
 ## Example `recall` result
 
 ```json

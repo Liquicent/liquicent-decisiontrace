@@ -6,7 +6,8 @@ All notable changes to this project are documented here. The schema has its own 
 
 ## Unreleased
 
-Nothing yet.
+- Docs: [Upgrading](docs/upgrading.md) gives the steps from 0.1.0 to 0.1.1 for each setup;
+  Claude Code users must run `dt install claude-code` again after `pipx upgrade`.
 
 ## 0.1.1 — 2026-12-15
 

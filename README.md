@@ -55,6 +55,9 @@ environment. Get pipx with `sudo apt install pipx` or `brew install pipx`, then 
 `pipx ensurepath` and open a new terminal. Inside a virtual environment, `pip install`
 works as usual.
 
+Already on 0.1.0? `pipx upgrade liquicent-decisiontrace`, then run `dt install claude-code`
+again to get automatic logging; [Upgrading](docs/upgrading.md) has the steps for every setup.
+
 The [user guide](docs/user-guide.md) walks through setup, recording, recall, outcomes,
 verified work units and a shared team server, step by step.
 
