@@ -18,6 +18,7 @@
     "mcp",
     "local-first"
   ],
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://liquicent.github.io/liquicent-decisiontrace/",
   "supportUrl": "https://github.com/Liquicent/liquicent-decisiontrace/issues",
   "mcpServers": {
