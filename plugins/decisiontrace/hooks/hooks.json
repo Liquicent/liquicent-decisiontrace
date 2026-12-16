@@ -7,6 +7,11 @@
             "type": "command",
             "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt init >/dev/null 2>&1 || true",
             "timeout": 120
+          },
+          {
+            "type": "command",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "timeout": 120
           }
         ]
       }

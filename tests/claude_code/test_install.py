@@ -2,14 +2,18 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from typer.testing import CliRunner
 
 from decisiontrace.adapters.claude_code.install import (
+    ALL_EVENTS,
     EVENTS,
+    has_mcp_server,
     install,
     installed_scopes,
+    mcp_config_path,
     settings_path,
     uninstall,
 )
@@ -66,7 +70,7 @@ def test_uninstall_removes_only_ours() -> None:
     path = _write_existing("project")
     install("project")
     _, removed = uninstall("project")
-    assert removed == len(EVENTS)
+    assert removed == len(ALL_EVENTS)
     assert json.loads(path.read_text()) == EXISTING
 
 
@@ -93,5 +97,88 @@ def test_cli_install_and_uninstall(tmp_path: Path) -> None:
     result = runner.invoke(
         app, ["--home", str(home), "uninstall", "claude-code", "--scope", "project"]
     )
-    assert "Removed 11" in result.output
+    assert "Removed 12" in result.output
+    assert "Removed the DecisionTrace MCP server" in result.output
     assert runner.invoke(app, ["install", "vim"]).exit_code == 1
+
+
+# --- automatic logging: SessionStart note + MCP server, so no prompt is needed --------------
+
+CLAUDE_JSON: dict[str, Any] = {
+    "numStartups": 3,
+    "mcpServers": {"github": {"type": "stdio", "command": "gh-mcp"}},
+    "projects": {"/elsewhere": {"allowedTools": []}},
+}
+
+
+def test_install_adds_session_start_note_hook() -> None:
+    install("user")
+    data = json.loads(settings_path("user").read_text())
+    (group,) = data["hooks"]["SessionStart"]
+    assert "matcher" not in group  # every start, resume, clear and compaction
+    assert "-I -S" in group["hooks"][0]["command"]
+
+
+def test_user_install_registers_mcp_server_keeping_the_rest(fake_home: Path) -> None:
+    path = mcp_config_path("user")
+    assert path == fake_home / ".claude.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(CLAUDE_JSON))
+    path.chmod(0o600)
+    install("user")
+    data = json.loads(path.read_text())
+    server = data["mcpServers"]["decisiontrace"]
+    assert server["type"] == "stdio"
+    assert server["args"] == ["-m", "decisiontrace", "mcp"]
+    assert data["mcpServers"]["github"] == CLAUDE_JSON["mcpServers"]["github"]
+    assert data["numStartups"] == 3 and data["projects"] == CLAUDE_JSON["projects"]
+    assert path.stat().st_mode & 0o777 == 0o600, "keeps ~/.claude.json private"
+    install("user")  # idempotent
+    assert list(json.loads(path.read_text())["mcpServers"]) == ["github", "decisiontrace"]
+    uninstall("user")
+    assert json.loads(path.read_text()) == CLAUDE_JSON
+
+
+def test_project_install_writes_mcp_json(tmp_path: Path) -> None:
+    install("project")
+    data = json.loads((tmp_path / ".mcp.json").read_text())
+    assert data["mcpServers"]["decisiontrace"]["command"]
+    assert has_mcp_server("project")
+    uninstall("project")
+    assert not has_mcp_server("project")
+
+
+def test_local_install_registers_for_this_project_only(tmp_path: Path, fake_home: Path) -> None:
+    install("local")
+    data = json.loads((fake_home / ".claude.json").read_text())
+    assert "mcpServers" not in data
+    project = data["projects"][str(tmp_path.resolve())]
+    assert "decisiontrace" in project["mcpServers"]
+    uninstall("local")
+    assert not has_mcp_server("local")
+
+
+def test_custom_home_reaches_the_mcp_server(tmp_path: Path, fake_home: Path) -> None:
+    install("user", home=tmp_path / "custom")
+    server = json.loads((fake_home / ".claude.json").read_text())["mcpServers"]["decisiontrace"]
+    assert server["env"] == {"DT_HOME": str(tmp_path / "custom")}
+
+
+def test_no_mcp_installs_hooks_only(fake_home: Path) -> None:
+    install("user", mcp=False)
+    assert installed_scopes() == ["user"]
+    assert not (fake_home / ".claude.json").exists()
+
+
+def test_cli_install_says_logging_is_automatic(tmp_path: Path, fake_home: Path) -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["--home", str(tmp_path / "dt"), "install", "claude-code"])
+    assert result.exit_code == 0, result.output
+    assert "Automatic decision logging is on" in result.output
+    assert "MCP server added" in result.output
+    assert has_mcp_server("user")
+    result = runner.invoke(
+        app, ["--home", str(tmp_path / "dt"), "install", "claude-code", "--no-mcp"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "MCP server added" not in result.output

@@ -650,8 +650,18 @@ ScopeOption = Annotated[
 def install(
     target: Annotated[str, typer.Argument(help="What to hook into: claude-code")],
     scope: ScopeOption = "user",
+    with_mcp: Annotated[
+        bool,
+        typer.Option(
+            "--mcp/--no-mcp",
+            help="claude-code: also add the MCP server (record, recall, outcome)",
+        ),
+    ] = True,
 ) -> None:
-    """Start recording: claude-code (hooks), or claude-desktop / cursor (MCP server)."""
+    """Start recording: claude-code (hooks + MCP server), or claude-desktop / cursor (MCP).
+
+    Decisions are logged automatically from the first session, with no prompt to add.
+    Turn the automatic part off with `dt auto off`."""
     if target not in TARGETS:
         _fail(f"unknown target {target!r}; choose from: {', '.join(TARGETS)}")
     config = init_home(state.home or default_home())
@@ -663,17 +673,57 @@ def install(
         path = mcp_install(target, custom_home)
         typer.echo(f"DecisionTrace MCP server added to {path}")
         typer.echo("Restart the app; it will show tools record, recall and outcome.")
+        typer.echo(_auto_line(config))
         return
     from decisiontrace.adapters.claude_code.install import install as do_install
+    from decisiontrace.adapters.claude_code.install import mcp_config_path
 
     try:
-        path = do_install(scope)
-    except ValueError as exc:
+        path = do_install(scope, mcp=with_mcp, home=custom_home)
+    except (ValueError, json.JSONDecodeError) as exc:
         _fail(str(exc))
     typer.echo(f"Claude Code hooks installed in {path}")
+    if with_mcp:
+        typer.echo(f"DecisionTrace MCP server added to {mcp_config_path(scope)}")
+        typer.echo("Restart Claude Code (or start a new session) to pick it up.")
+    typer.echo(_auto_line(config))
     typer.echo(f"Decisions go to {config.db_path}. Remove with: dt uninstall claude-code")
     if config.home != default_home():
         typer.echo(f"Note: set DT_HOME={config.home} in the environment Claude Code runs in.")
+
+
+def _auto_line(config: Config) -> str:
+    if config.auto_record:
+        return "Automatic decision logging is on: no prompt needed. Turn off with: dt auto off"
+    return "Automatic decision logging is off; decisions are logged when asked. dt auto on"
+
+
+@app.command()
+def auto(
+    switch: Annotated[
+        str | None, typer.Argument(help="on or off; leave out to show the current setting")
+    ] = None,
+) -> None:
+    """Turn automatic decision logging on or off (on by default).
+
+    When on, Claude Code, Claude Desktop, Cursor and other MCP clients are asked to log
+    decisions with rules, exceptions and approvals on their own. Hooks keep recording tool
+    calls either way; DT_AUTO_RECORD=0 or 1 in the environment wins over this setting."""
+    from decisiontrace import autolog
+
+    home = state.home or default_home()
+    if switch is not None:
+        if switch.lower() not in ("on", "off"):
+            _fail(f"expected on or off, not {switch!r}")
+        init_home(home)
+        path = autolog.set_enabled(home, switch.lower() == "on")
+        typer.echo(f"Saved in {path}. Takes effect in new sessions (restart the app).")
+    typer.echo(_auto_line(load_config(home)))
+    override = autolog.env_override()
+    if override is not None:
+        typer.echo(
+            f"Note: {autolog.ENV} in this environment sets it {'on' if override else 'off'}."
+        )
 
 
 @app.command()
@@ -692,13 +742,20 @@ def uninstall(
             f"Removed DecisionTrace from {mcp_path}" if found else f"Not configured in {mcp_path}"
         )
         return
+    from decisiontrace.adapters.claude_code.install import has_mcp_server, mcp_config_path
     from decisiontrace.adapters.claude_code.install import uninstall as do_uninstall
 
-    path, removed = do_uninstall(scope)
+    try:
+        had_mcp = has_mcp_server(scope)
+        path, removed = do_uninstall(scope)
+    except (ValueError, json.JSONDecodeError) as exc:
+        _fail(str(exc))
     if removed:
         typer.echo(f"Removed {removed} DecisionTrace hooks from {path}")
     else:
         typer.echo(f"No DecisionTrace hooks found in {path}")
+    if had_mcp:
+        typer.echo(f"Removed the DecisionTrace MCP server from {mcp_config_path(scope)}")
 
 
 @app.command()

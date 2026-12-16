@@ -12,10 +12,13 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from decisiontrace import autolog
+
 DB_NAME = "traces.db"
 CONFIG_NAME = "config.toml"
 
-_TEMPLATE = """\
+_TEMPLATE = (
+    """\
 # DecisionTrace configuration. Everything stays on this machine.
 
 [store]
@@ -28,7 +31,10 @@ namespace = "local"
 # Keys the pseudonyms used for e-mails, phones, PAN/Aadhaar. Keep it secret; changing it
 # breaks linking between old and new traces about the same person.
 salt = "{salt}"
+
 """
+    + autolog.TEMPLATE_SECTION
+)
 
 
 def default_home() -> Path:
@@ -41,6 +47,7 @@ class Config:
     store_bodies: bool = False
     namespace: str = "local"
     salt: bytes = b"decisiontrace"
+    auto_record: bool = True
 
     @property
     def db_path(self) -> Path:
@@ -66,7 +73,7 @@ def load_config(home: Path | None = None) -> Config:
     home = home or default_home()
     path = home / CONFIG_NAME
     if not path.exists():
-        return Config(home=home)
+        return Config(home=home, auto_record=autolog.enabled(home))
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     store = data.get("store", {})
     redaction = data.get("redaction", {})
@@ -75,4 +82,5 @@ def load_config(home: Path | None = None) -> Config:
         store_bodies=bool(store.get("bodies", False)),
         namespace=str(store.get("namespace", "local")),
         salt=str(redaction.get("salt", "decisiontrace")).encode(),
+        auto_record=autolog.enabled(home),
     )

@@ -10,7 +10,27 @@ Nothing yet.
 
 ## 0.1.1 — 2026-12-15
 
-Packaging for MCP directories and the Claude Code plugin system. No change to recording.
+Packaging for MCP directories and the Claude Code plugin system, and automatic decision
+logging by default.
+
+### Automatic decision logging (no prompt needed)
+- Before, hooks recorded Claude Code turns, but decisions with rules, exceptions and
+  approvals were only logged when the user added a prompt telling the model to call
+  `record`. Now every install path asks the model to do it on its own:
+  - **MCP server** (`dt install claude-desktop|cursor`, `uvx liquicent-decisiontrace`, the
+    plugin): its instructions and the `record` / `recall` tool descriptions say to log such
+    decisions without being asked, and to recall precedents first.
+  - **`dt install claude-code`** also registers the MCP server for the same scope
+    (`~/.claude.json`, `.mcp.json`, or this project's entry), and adds a `SessionStart` hook
+    that puts a short note in Claude's context. `--no-mcp` installs the hooks only.
+    `dt uninstall claude-code` removes both.
+  - **Claude Code plugin**: the session-start hook prints the same note.
+- New `dt auto on|off` (and `DT_AUTO_RECORD=0|1`, which wins) turns the automatic part off
+  and on; it is saved as `auto_record` under `[capture]` in `config.toml`. Off, the note is
+  not printed and the tools wait to be asked. Hooks keep recording tool calls either way.
+  Existing stores without the setting count as on.
+
+### Packaging
 
 - `uvx liquicent-decisiontrace` starts the MCP server over stdio (new `liquicent-decisiontrace`
   command), and `dt-hook` runs the Claude Code hook (used by the plugin).

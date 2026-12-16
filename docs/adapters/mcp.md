@@ -8,9 +8,15 @@
 | `recall` | Ask "have we decided something like this before?" — returns precedents with their rules, exceptions, approval path and outcome, not just text. Pass a decision id to rank by the DecisionTrace similarity function instead |
 | `outcome` | Attach what happened to a past decision |
 
-The server ships instructions telling the model to recall before rule/limit/exception
-decisions and to record facts only — never secrets or its own reasoning. Everything is
-redacted before it reaches the local store.
+Logging is automatic by default: the server's instructions and the `record` and `recall`
+tool descriptions tell the model to log decisions that involve a rule, limit, exception,
+approval or a choice between options on its own, without being asked, and to recall
+precedents first. You don't add a prompt or a custom instruction. The model is told to
+record facts only, never secrets or its own reasoning, and everything is redacted before it
+reaches the local store.
+
+`dt auto off` (or `DT_AUTO_RECORD=0` in the server's environment) switches the server to
+record only when asked; `dt auto on` switches it back. Restart the app after changing it.
 
 ## Setup
 
@@ -20,7 +26,7 @@ dt install cursor              # writes ~/.cursor/mcp.json
 dt mcp --config claude-code    # prints: claude mcp add --scope user decisiontrace -- …
 ```
 
-Restart the app. Then ask, for example: *"How did we handle the last refund over the
+Restart the app. Decisions are now logged as they are made. You can also ask, for example: *"How did we handle the last refund over the
 limit?"* — the model calls `recall` and answers with the past decision, who waived the
 limit and why.
 

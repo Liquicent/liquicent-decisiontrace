@@ -46,7 +46,7 @@ Outcome: reverted.
 
 ```bash
 pipx install liquicent-decisiontrace   # or: uv tool install liquicent-decisiontrace
-dt install claude-code        # hooks into Claude Code; nothing else to configure
+dt install claude-code        # hooks + MCP server; decisions log automatically, no prompt needed
 ```
 
 On Debian, Ubuntu or Homebrew Python, plain `pip install` is refused
@@ -58,7 +58,10 @@ works as usual.
 The [user guide](docs/user-guide.md) walks through setup, recording, recall, outcomes,
 verified work units and a shared team server, step by step.
 
-Use Claude Code as usual. Then:
+Use Claude Code as usual: there is no prompt to add. Hooks record every turn, and Claude logs
+decisions that involve a rule, limit, exception, approval or choice between options on its
+own. `dt auto off` stops the automatic part; `dt uninstall claude-code` stops everything.
+Then:
 
 ```bash
 dt log                        # today's decisions, grouped by what you asked
