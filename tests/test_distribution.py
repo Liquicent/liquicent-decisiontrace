@@ -116,3 +116,17 @@ def test_plugin_readme_is_long_enough_for_the_directory() -> None:
     text = (PLUGIN / "README.md").read_text(encoding="utf-8")
     prose = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     assert len(prose.split()) >= 40
+
+
+def test_plugin_icon_is_a_square_png_the_directory_accepts() -> None:
+    # Anthropic's plugin directory takes a square PNG, 512 to 2048 px, under 2 MB, and sets a
+    # listing's icon only once, so it has to be right before the first submission.
+    import struct
+
+    plugin = _json("plugins/decisiontrace/.claude-plugin/plugin.json")
+    icon = PLUGIN / plugin["icon"]
+    data = icon.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    width, height = struct.unpack(">II", data[16:24])
+    assert width == height and 512 <= width <= 2048
+    assert len(data) < 2 * 1024 * 1024
