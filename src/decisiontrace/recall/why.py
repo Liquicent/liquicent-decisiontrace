@@ -102,7 +102,8 @@ def explain(store: Store, trace: DecisionTrace, precedents: int = 3) -> str:
         other = [i for i in t.context.inputs if i.type != "user_prompt"]
         parts = []
         if asked and asked[0].summary:
-            parts.append(f'the request "{asked[0].summary}"')
+            request = "; ".join(asked[0].summary.splitlines())
+            parts.append(f'the request "{request}"')
         for item in other[:6]:
             parts.append(f"{item.type} {item.ref}" + (f" ({item.summary})" if item.summary else ""))
         if len(other) > 6:

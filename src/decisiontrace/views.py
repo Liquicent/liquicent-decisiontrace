@@ -104,9 +104,8 @@ def render_trace(
     if t.context and (t.context.inputs or t.context.state_before):
         lines += ["", "Context (C)"]
         for item in t.context.inputs or []:
-            lines.append(
-                f"  {item.type}: {item.ref}" + (f" — {item.summary}" if item.summary else "")
-            )
+            summary = (item.summary or "").replace("\n", "\n      ")
+            lines.append(f"  {item.type}: {item.ref}" + (f" — {summary}" if summary else ""))
         if t.context.state_before:
             lines.append(f"  state before: {t.context.state_before.ref}")
     if t.policies:

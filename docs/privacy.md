@@ -21,7 +21,11 @@ download if you enable embeddings.
 - prompt and response bodies (unless `bodies = true` in `config.toml`; even then redacted)
 - file contents, command output, tool results, OpenTelemetry message attributes
 
-Records hold references, hashes and short redacted summaries instead.
+Records hold references, hashes and redacted summaries instead. One summary can be long:
+the Claude Code adapter keeps your request (the prompt you typed) as a redacted summary of
+up to 2,000 characters, line by line, so a list of requirements is not cut short. Most
+prompts fit whole, so treat that summary as your prompt text with secrets and personal data
+redacted. `bodies = true` keeps the full text beyond 2,000 characters, outside the chain.
 
 ## Tamper-evident, not tamper-proof
 

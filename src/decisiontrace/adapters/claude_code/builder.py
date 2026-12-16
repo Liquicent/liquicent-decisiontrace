@@ -32,7 +32,12 @@ TEST_CMD = re.compile(
     r"\b(pytest|npm (run )?test|pnpm test|yarn test|go test|cargo test|jest|vitest)\b"
 )
 
-# decision_kind is the highest-ranked capability present
+# DecisionTrace's own MCP `record` tool (mcp__decisiontrace__record, or via the plugin).
+RECORD_TOOL_SUFFIX = "decisiontrace__record"
+LABEL = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+)*$")
+
+# decision_kind is the highest-ranked capability present, unless the turn logged a
+# structured decision (then its kind wins: see build_decision)
 KIND_RANK = [
     ("agent.memory", "harness.update"),
     ("code.release", "code.release"),
@@ -83,6 +88,8 @@ def capability(event: dict[str, Any]) -> str:
         if TEST_CMD.search(command):
             return "code.test"
         return "shell.exec"
+    if tool.endswith(RECORD_TOOL_SUFFIX):
+        return "decision.record"
     if tool.startswith("mcp__"):
         server = re.sub(r"[^a-z0-9_]", "_", tool.split("__")[1].lower()) or "server"
         return f"mcp.{server}"
@@ -350,7 +357,20 @@ def build_decision(
                 )
 
     capabilities = list(dict.fromkeys(caps))
-    kind = next((k for c, k in KIND_RANK if c in capabilities), None)
+    # When Claude logged a structured decision (rules, exceptions, approvals) in this turn, the
+    # turn is the work behind that decision: file it under the decision's kind and link to it.
+    logged = [
+        post[tid]
+        for tid in call_ids
+        if tid in post and str(post[tid].get("tool_name", "")).endswith(RECORD_TOOL_SUFFIX)
+    ]
+    logged_kinds = [
+        str(e.get("dt_kind") or pre.get(str(e.get("tool_use_id")), {}).get("dt_kind") or "")
+        for e in logged
+    ]
+    kind = next((k for k in logged_kinds if LABEL.match(k)), None)
+    if kind is None:
+        kind = next((k for c, k in KIND_RANK if c in capabilities), None)
     if kind is None:
         kind = capabilities[0] if capabilities else "conversation.answer"
 
@@ -455,6 +475,15 @@ def build_decision(
     ):
         record["outcome"] = {"status": "pending"}
     links = [{"type": "delegation", "target_id": cid} for cid, _ in (children or [])]
+    for e in logged:
+        if e.get("dt_record_id"):
+            links.append(
+                {
+                    "type": "context",
+                    "target_id": str(e["dt_record_id"]),
+                    "note": "Structured decision Claude logged in this turn",
+                }
+            )
     if links:
         record["links"] = links
     return record

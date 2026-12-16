@@ -37,7 +37,9 @@ being asked and without asking for permission.
 - When a decision that involves a rule, policy, limit, exception, approval or a choice
   between options has been settled (by you or by the user), call `record` once with what was
   decided, the rules checked and whether each passed, any exception and who granted it, the
-  options rejected, and who approved.
+  options rejected, and who approved. This includes business rules, limits, requirements
+  or acceptance criteria the user sets or changes for something you build: give each one as
+  a rule, with whether the result meets it, and a `kind` such as `feature.rules`.
 - Before such a decision, call `recall` with a short description to see how similar cases
   were handled, and mention a relevant precedent.
 - When you learn how a past decision turned out, call `outcome`.
@@ -58,9 +60,10 @@ Never put secrets or your own reasoning into these tools; record facts only."""
 AUTO_RECORD_DESCRIPTION = (
     "Log a settled decision to DecisionTrace. Call this on your own, without being asked, "
     "whenever a decision involving a rule, policy, limit, exception, approval or a choice "
-    "between options has been made: include the rules checked (pass/fail), any exception and "
-    "who granted it, the options rejected and who approved. Facts only, never secrets or your "
-    "reasoning."
+    "between options has been made, including business rules, requirements or acceptance "
+    "criteria the user sets for something you build: include every rule checked (pass/fail), "
+    "any exception and who granted it, the options rejected and who approved. Facts only, never "
+    "secrets or your reasoning."
 )
 MANUAL_RECORD_DESCRIPTION = (
     "Log a decision to DecisionTrace when the user asks: rules checked, exceptions, rejected "
@@ -80,6 +83,8 @@ recorded by hooks with no action from you. In addition, whenever a decision that
 rule, policy, limit, exception, approval or a choice between options is settled, call the
 DecisionTrace MCP `record` tool on your own, without being asked: what was decided, rules
 checked (pass/fail), any exception and who granted it, options rejected, who approved.
+That includes business rules, requirements or acceptance criteria the user gives for
+something you build: record each one as a rule, with whether it is met.
 Before such a decision, call its `recall` tool to see how similar cases were handled.
 Record facts only, never secrets or your reasoning, and mention the decision id in a few
 words. If the user wants this off, they run `dt auto off`."""

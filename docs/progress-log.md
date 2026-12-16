@@ -446,3 +446,15 @@ Liquicent (phase 3) start in private repos and read this store.
 - Off switch: `dt auto off|on` (`[capture] auto_record`), `DT_AUTO_RECORD=0|1` wins. Hooks keep
   recording either way. `dt uninstall claude-code` removes hooks and the MCP entry.
 - Part of 0.1.1, still untagged. Waiting on Praveen: review and merge the PR, then tag `v0.1.1`.
+
+
+## 2026-12-16 — Two gaps from the first outside user
+
+- Ishwar S (Unsolved.network) tried auto-logging: the request lost its last two points, and the
+  turn was filed as a conversation, not a business decision.
+- Cause 1: the hook cut the prompt summary at 400 characters (flattened). Now kept line by line
+  up to 2,000 (schema limit); `recall` returns it as `request`. Privacy docs say so.
+- Cause 2: a turn with no tool calls is `conversation.answer`, and nothing tied a `record` call
+  to its turn; the guidance also didn't name rules the user sets for a feature. Now the turn
+  takes the logged decision's kind and links to it, and the guidance names business rules.
+- README carries his quote; Praveen to confirm the attribution before merging.
