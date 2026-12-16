@@ -125,6 +125,13 @@ def precedent_view(store: Store, trace: DecisionTrace) -> dict[str, Any]:
         "decided_by": who,
         "outcome": current_outcome(t, related),
     }
+    # The whole request when it says more than the one-line intent (e.g. a list of points).
+    asked = next(
+        (i for i in (t.context.inputs if t.context else None) or [] if i.type == "user_prompt"),
+        None,
+    )
+    if asked and asked.summary and " ".join(asked.summary.split()) != t.intent:
+        view["request"] = asked.summary
     if t.policies:
         view["rules"] = [
             {"rule": p.policy_id, "result": p.result, **({"detail": p.detail} if p.detail else {})}

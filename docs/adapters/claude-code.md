@@ -87,7 +87,8 @@ marketplace.
 
 | Claude Code | DecisionTrace |
 |---|---|
-| your prompt | `intent` (redacted summary) + `context.inputs[user_prompt]` (hash) |
+| your prompt | `intent` (one-line redacted summary, up to 500 characters) + `context.inputs[user_prompt]` (hash, and the redacted request line by line up to 2,000 characters; `recall` returns it as `request`) |
+| Claude calls DecisionTrace's `record` tool in that turn | the turn's `decision_kind` is the recorded decision's kind (e.g. `feature.rules`), with a `context` link to the structured decision |
 | Read / Grep / Glob, WebFetch | `context.inputs` (files, URLs) |
 | git HEAD at prompt / at stop | `context.state_before` / `state_after` |
 | tool calls that ran | `actions` (`file_write`, `memory_write` for CLAUDE.md and `.claude/`, `tool_call`) |
@@ -102,9 +103,9 @@ marketplace.
 
 ## Never recorded
 
-Claude's reasoning, its replies, file contents, command output. Prompt bodies are stored
-only if you set `bodies = true` in `~/.decisiontrace/config.toml`; otherwise a hash and a
-redacted summary.
+Claude's reasoning, its replies, file contents, command output. Full prompt bodies are
+stored only if you set `bodies = true` in `~/.decisiontrace/config.toml`; otherwise a hash
+and a redacted summary of up to 2,000 characters.
 
 ## Troubleshooting
 

@@ -15,6 +15,10 @@
 
 **Record *why* your AI made a decision, at the moment it's made — then ask `dt why` later.**
 
+> "It helps knowing what decision was taken and why, especially if a similar one is needed
+> much later or in another feature."
+> — Ishwar S, Unsolved.network
+
 Logs tell you *what* an agent did. DecisionTrace records *why it was allowed to*: what it
 was asked, what it looked at, which rules passed or failed, who granted an exception, what
 it considered and rejected, who approved — and what happened next. Everything stays on your

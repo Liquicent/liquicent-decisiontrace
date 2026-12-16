@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The schema has its own 
 
 ## Unreleased
 
+- Claude Code: a long request is no longer cut at 400 characters. The redacted request is
+  kept line by line up to 2,000 characters (the schema's limit for an input summary), and
+  `recall` returns it as `request`, so the last points of a list are not lost.
+- Claude Code: when Claude logs a structured decision with DecisionTrace's `record` tool in a
+  turn, that turn is filed under the decision's kind (not `conversation.answer`) and linked to
+  it. The automatic-logging guidance now names business rules, requirements and acceptance
+  criteria the user gives for something being built, recorded one rule each.
+- README: first user quote.
 - Docs: [Upgrading](docs/upgrading.md) gives the steps from 0.1.0 to 0.1.1 for each setup;
   Claude Code users must run `dt install claude-code` again after `pipx upgrade`.
 
