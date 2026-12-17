@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The schema has its own 
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.1.2 — 2026-12-17
+
+Fixes from the first outside user of automatic logging.
+
 - Claude Code: a long request is no longer cut at 400 characters. The redacted request is
   kept line by line up to 2,000 characters (the schema's limit for an input summary), and
   `recall` returns it as `request`, so the last points of a list are not lost.

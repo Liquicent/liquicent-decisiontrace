@@ -1,7 +1,7 @@
 {
   "name": "decisiontrace",
   "displayName": "DecisionTrace",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Records why each Claude Code action was allowed: the request, permission rules that passed or failed, rejected alternatives, approvals and the outcome, in a local, tamper-evident log.",
   "author": {
     "name": "Liquicent",
@@ -26,7 +26,7 @@
       "command": "uvx",
       "args": [
         "--quiet",
-        "liquicent-decisiontrace==0.1.1"
+        "liquicent-decisiontrace==0.1.2"
       ]
     }
   },

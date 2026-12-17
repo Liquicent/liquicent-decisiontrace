@@ -5,12 +5,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt init >/dev/null 2>&1 || true",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt init >/dev/null 2>&1 || true",
             "timeout": 120
           },
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 120
           }
         ]
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -58,7 +58,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -81,7 +81,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -92,7 +92,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -103,7 +103,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -114,7 +114,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -125,7 +125,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
@@ -136,7 +136,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.1 dt-hook",
+            "command": "uvx --quiet --from liquicent-decisiontrace==0.1.2 dt-hook",
             "timeout": 30
           }
         ]
