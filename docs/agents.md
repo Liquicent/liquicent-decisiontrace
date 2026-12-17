@@ -90,8 +90,12 @@ Use a `with` block around the decision. It is written when the block ends, and m
 ```python
 import decisiontrace as dt
 
-with dt.decision("refund.approve", intent="Refund $850 for order 7731",
-                 agent="refunds", on_behalf_of="Meera (support lead)") as d:
+with dt.decision(
+    "refund.approve",
+    intent="Refund $850 for order 7731",
+    agent="refunds",
+    on_behalf_of="Meera (support lead)",
+) as d:
     d.context("order", "shop:7731", summary="arrived crushed")
     d.policy("refund.max_auto_amount", "fail", detail="$850 > $500", enforced=True)
     d.exception("refund.max_auto_amount", "carrier damage", granted_by="Meera (support lead)")
