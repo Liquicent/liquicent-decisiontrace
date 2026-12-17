@@ -339,6 +339,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../concepts/" class="md-nav__link">
         
   
@@ -379,10 +433,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -400,8 +454,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -992,7 +1046,11 @@ download if you enable embeddings.</p>
 <li>prompt and response bodies (unless <code>bodies = true</code> in <code>config.toml</code>; even then redacted)</li>
 <li>file contents, command output, tool results, OpenTelemetry message attributes</li>
 </ul>
-<p>Records hold references, hashes and short redacted summaries instead.</p>
+<p>Records hold references, hashes and redacted summaries instead. One summary can be long:
+the Claude Code adapter keeps your request (the prompt you typed) as a redacted summary of
+up to 2,000 characters, line by line, so a list of requirements is not cut short. Most
+prompts fit whole, so treat that summary as your prompt text with secrets and personal data
+redacted. <code>bodies = true</code> keeps the full text beyond 2,000 characters, outside the chain.</p>
 <h2 id="tamper-evident-not-tamper-proof">Tamper-evident, not tamper-proof<a class="headerlink" href="#tamper-evident-not-tamper-proof" title="Permanent link">&para;</a></h2>
 <p>The hash chain detects edited, deleted, inserted or reordered records. Someone who can
 rewrite the <em>entire</em> file can forge a consistent chain — so anchor it: <code>dt verify</code> prints

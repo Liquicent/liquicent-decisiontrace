@@ -16,7 +16,7 @@
         <link rel="prev" href="../getting-started/">
       
       
-        <link rel="next" href="../concepts/">
+        <link rel="next" href="../agents/">
       
       
         
@@ -502,6 +502,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../concepts/" class="md-nav__link">
         
   
@@ -542,10 +596,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -563,8 +617,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1090,7 +1144,8 @@ dt<span class="w"> </span>version<span class="w">                     </span><sp
 <p><code>uv tool install liquicent-decisiontrace</code> works instead of pipx. Inside a project's
 virtual environment, plain <code>pip install liquicent-decisiontrace</code> works too; outside one,
 Debian, Ubuntu and Homebrew Python refuse it with "externally-managed-environment".
-Upgrade later with <code>pipx upgrade liquicent-decisiontrace</code>.</p>
+To upgrade later, follow <a href="../upgrading/">Upgrading</a>: for some setups <code>pipx upgrade</code> alone
+is not enough.</p>
 <h2 id="2-start-recording">2. Start recording<a class="headerlink" href="#2-start-recording" title="Permanent link">&para;</a></h2>
 <p>Pick the tool you already use:</p>
 <table>
@@ -1105,12 +1160,12 @@ Upgrade later with <code>pipx upgrade liquicent-decisiontrace</code>.</p>
 <tr>
 <td>Claude Code</td>
 <td><code>dt install claude-code</code></td>
-<td>Hooks record every decision in every project; <code>--scope project</code> records only this repo</td>
+<td>Hooks record every decision in every project, and the MCP server lets Claude log rules, exceptions and approvals on its own; <code>--scope project</code> records only this repo</td>
 </tr>
 <tr>
 <td>Claude Desktop</td>
 <td><code>dt install claude-desktop</code></td>
-<td>Adds the DecisionTrace MCP server: Claude can record, recall and log outcomes</td>
+<td>Adds the DecisionTrace MCP server: Claude records, recalls and logs outcomes on its own</td>
 </tr>
 <tr>
 <td>Cursor</td>
@@ -1134,8 +1189,11 @@ Upgrade later with <code>pipx upgrade liquicent-decisiontrace</code>.</p>
 </tr>
 </tbody>
 </table>
-<p>Then work as usual. <code>dt uninstall claude-code</code> (or <code>claude-desktop</code>, <code>cursor</code>) stops
-recording; decisions already recorded are kept.</p>
+<p>For step-by-step setup of each way, see <a href="../agents/">Use DecisionTrace with your AI agents</a>.</p>
+<p>Then work as usual. You don't add a prompt or a custom instruction: logging is automatic
+from the next session. <code>dt auto off</code> stops Claude from logging decisions on its own (hooks
+still record tool calls), and <code>dt auto on</code> turns it back on. <code>dt uninstall claude-code</code>
+(or <code>claude-desktop</code>, <code>cursor</code>) stops recording; decisions already recorded are kept.</p>
 <h3 id="in-your-own-code">In your own code<a class="headerlink" href="#in-your-own-code" title="Permanent link">&para;</a></h3>
 <p>Your code enforces its rules; tell DecisionTrace what happened from inside the tool:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span><span class="o">,</span><span class="w"> </span><span class="nn">decisiontrace</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>

@@ -339,6 +339,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../concepts/" class="md-nav__link">
         
   
@@ -381,10 +435,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -402,8 +456,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -484,6 +538,39 @@
     <span class="md-ellipsis">
       
         Install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading-from-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading from 0.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-logging-and-turning-it-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic logging, and turning it off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#as-a-claude-code-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As a Claude Code plugin
       
     </span>
   </a>
@@ -889,6 +976,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrading from 0.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-logging-and-turning-it-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic logging, and turning it off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#as-a-claude-code-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        As a Claude Code plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -962,14 +1082,53 @@ dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class=
 dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class="w"> </span>--scope<span class="w"> </span>project<span class="w">   </span><span class="c1"># this repo, committed (.claude/settings.json)</span>
 dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class="w"> </span>--scope<span class="w"> </span><span class="nb">local</span><span class="w">     </span><span class="c1"># this repo, just you (.claude/settings.local.json)</span>
 </code></pre></div>
-<p>Work as usual, then:</p>
+<p>Restart Claude Code, then work as usual: there is no prompt to add. The install also adds
+the DecisionTrace MCP server for the same scope (<code>~/.claude.json</code> for <code>user</code>, the project's
+<code>.mcp.json</code> for <code>project</code>, this project's entry in <code>~/.claude.json</code> for <code>local</code>, as
+<code>claude mcp add</code> would), and a <code>SessionStart</code> hook tells Claude to log decisions that
+involve a rule, limit, exception, approval or a choice between options with its <code>record</code>
+tool, on its own. <code>--no-mcp</code> installs the hooks only. Then:</p>
 <div class="highlight"><pre><span></span><code>dt<span class="w"> </span>log
 dt<span class="w"> </span>show<span class="w"> </span>&lt;id&gt;
 </code></pre></div>
-<p>Remove with <code>dt uninstall claude-code</code> (your recorded decisions are kept). Existing hooks
-and settings are preserved; a backup is written next to the settings file.</p>
+<p>Remove with <code>dt uninstall claude-code</code> (your recorded decisions are kept); it takes out the
+hooks and the MCP server entry. Existing hooks, servers and settings are preserved; a backup
+is written next to each file changed.</p>
+<h2 id="upgrading-from-010">Upgrading from 0.1.0<a class="headerlink" href="#upgrading-from-010" title="Permanent link">&para;</a></h2>
+<p>Run <code>pipx upgrade liquicent-decisiontrace</code>, then <code>dt install claude-code</code> again (same
+<code>--scope</code>), then restart Claude Code. The upgrade alone does not add the MCP server or the
+session-start note. See <a href="../../upgrading/">Upgrading</a>.</p>
+<h2 id="automatic-logging-and-turning-it-off">Automatic logging, and turning it off<a class="headerlink" href="#automatic-logging-and-turning-it-off" title="Permanent link">&para;</a></h2>
+<p>Automatic logging is on by default. Two things make it work with nothing for you to do:</p>
+<ol>
+<li><strong>Hooks</strong> record every turn (prompt, tools, permissions, approvals, git state). This
+   needs no help from the model and is always on while the hooks are installed.</li>
+<li><strong>A note at session start.</strong> On <code>SessionStart</code> (start, resume, <code>/clear</code>, compaction) the
+   hook prints a short note that Claude Code adds to Claude's context: when a decision with a
+   rule, exception, approval or a choice between options is settled, call <code>record</code> without
+   being asked, and <code>recall</code> before such a decision. The MCP server's own instructions and
+   tool descriptions say the same. This replaces the custom prompt people used to add.</li>
+</ol>
+<p>To turn the second part off, run <code>dt auto off</code> (or set <code>DT_AUTO_RECORD=0</code> where Claude
+Code runs). The note is no longer printed, and the MCP tools wait to be asked. <code>dt auto on</code>
+turns it back on. To stop everything, <code>dt uninstall claude-code</code>.</p>
+<h2 id="as-a-claude-code-plugin">As a Claude Code plugin<a class="headerlink" href="#as-a-claude-code-plugin" title="Permanent link">&para;</a></h2>
+<p>The same hooks also ship as a Claude Code plugin, for people who install from <code>/plugin</code>:</p>
+<div class="highlight"><pre><span></span><code>/plugin marketplace add Liquicent/liquicent-decisiontrace
+/plugin install decisiontrace@decisiontrace
+</code></pre></div>
+<p>The plugin needs <a href="https://docs.astral.sh/uv/">uv</a>. Its hooks run a pinned release with
+<code>uvx --from liquicent-decisiontrace==&lt;version&gt; dt-hook</code>, a session-start hook runs <code>dt init</code>
+if the store is missing and prints the automatic-logging note, and it adds the MCP server
+(<code>record</code>, <code>recall</code>, <code>outcome</code>). Nothing else to set up; <code>dt auto off</code> works the same way. <code>uvx</code>
+adds a few tens of milliseconds to each event compared with <code>dt install claude-code</code>. Use
+one or the other: with both, every event is recorded twice. The plugin lives in
+<code>plugins/decisiontrace/</code>, and <code>.claude-plugin/marketplace.json</code> makes this repository its
+marketplace.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <ol>
+<li>On <code>SessionStart</code> the same hook prints the automatic-logging note (unless <code>dt auto off</code>)
+   and records nothing.</li>
 <li>A hook (<code>python -I -S …/hook.py</code>) runs on <code>UserPromptSubmit</code>, <code>PreToolUse</code>,
    <code>PostToolUse</code>, <code>PostToolUseFailure</code>, <code>PermissionRequest</code>, <code>PermissionDenied</code>,
    <code>SubagentStart</code>, <code>SubagentStop</code>, <code>Stop</code>, <code>StopFailure</code> and <code>SessionEnd</code>.</li>
@@ -991,7 +1150,11 @@ and settings are preserved; a backup is written next to the settings file.</p>
 <tbody>
 <tr>
 <td>your prompt</td>
-<td><code>intent</code> (redacted summary) + <code>context.inputs[user_prompt]</code> (hash)</td>
+<td><code>intent</code> (one-line redacted summary, up to 500 characters) + <code>context.inputs[user_prompt]</code> (hash, and the redacted request line by line up to 2,000 characters; <code>recall</code> returns it as <code>request</code>)</td>
+</tr>
+<tr>
+<td>Claude calls DecisionTrace's <code>record</code> tool in that turn</td>
+<td>the turn's <code>decision_kind</code> is the recorded decision's kind (e.g. <code>feature.rules</code>), with a <code>context</code> link to the structured decision</td>
 </tr>
 <tr>
 <td>Read / Grep / Glob, WebFetch</td>
@@ -1030,9 +1193,9 @@ and settings are preserved; a backup is written next to the settings file.</p>
 <p><code>decision_kind</code> and <code>capabilities</code> are inferred from the tools used (e.g. <code>code.edit</code>,
 <code>code.commit</code>, <code>harness.update</code>) — you never declare them.</p>
 <h2 id="never-recorded">Never recorded<a class="headerlink" href="#never-recorded" title="Permanent link">&para;</a></h2>
-<p>Claude's reasoning, its replies, file contents, command output. Prompt bodies are stored
-only if you set <code>bodies = true</code> in <code>~/.decisiontrace/config.toml</code>; otherwise a hash and a
-redacted summary.</p>
+<p>Claude's reasoning, its replies, file contents, command output. Full prompt bodies are
+stored only if you set <code>bodies = true</code> in <code>~/.decisiontrace/config.toml</code>; otherwise a hash
+and a redacted summary of up to 2,000 characters.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Nothing in <code>dt log</code>: run <code>dt drain</code>; check <code>~/.decisiontrace/hook-errors.log</code>.</li>

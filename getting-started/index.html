@@ -441,6 +441,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../concepts/" class="md-nav__link">
         
   
@@ -481,10 +535,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -502,8 +556,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -963,13 +1017,19 @@ Debian, Ubuntu and Homebrew Python:</p>
 pipx<span class="w"> </span>ensurepath<span class="w">            </span><span class="c1"># then open a new terminal</span>
 </code></pre></div>
 <p>In a project's virtual environment, <code>pip install liquicent-decisiontrace</code> works as usual.
-Upgrade later with <code>pipx upgrade liquicent-decisiontrace</code>.</p>
+To upgrade later, follow <a href="../upgrading/">Upgrading</a>: for some setups <code>pipx upgrade</code> alone
+is not enough.</p>
 <h2 id="2-record">2. Record<a class="headerlink" href="#2-record" title="Permanent link">&para;</a></h2>
 <p>Pick the tool you already use:</p>
 <div class="highlight"><pre><span></span><code>dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class="w">      </span><span class="c1"># Claude Code hooks (all projects)</span>
 dt<span class="w"> </span>install<span class="w"> </span>claude-desktop<span class="w">   </span><span class="c1"># MCP server for Claude Desktop</span>
 dt<span class="w"> </span>install<span class="w"> </span>cursor<span class="w">           </span><span class="c1"># MCP server for Cursor</span>
 </code></pre></div>
+<p>That's all. Restart the app and decisions are logged automatically: tool calls by hooks
+(Claude Code), and decisions that involve a rule, a limit, an exception, an approval or a
+choice between options by Claude itself, through the DecisionTrace <code>record</code> tool. You don't
+add any prompt or instruction. To stop the automatic part, run <code>dt auto off</code>
+(<code>dt auto on</code> turns it back on); to stop everything, <code>dt uninstall &lt;app&gt;</code>.</p>
 <p>In Python: <code>client = dt.wrap(anthropic.Anthropic())</code> — see <a href="../adapters/sdk/">SDK adapter</a>.</p>
 <h2 id="3-recall">3. Recall<a class="headerlink" href="#3-recall" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>dt<span class="w"> </span>log<span class="w">                                  </span><span class="c1"># recent decisions</span>

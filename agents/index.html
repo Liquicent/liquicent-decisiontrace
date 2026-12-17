@@ -1,0 +1,1456 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Record why your AI made a decision, at the moment it's made.">
+      
+      
+      
+        <link rel="canonical" href="https://liquicent.github.io/liquicent-decisiontrace/agents/">
+      
+      
+        <link rel="prev" href="../user-guide/">
+      
+      
+        <link rel="next" href="../upgrading/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Use with your AI agents - DecisionTrace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#use-decisiontrace-with-your-ai-agents" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="DecisionTrace" class="md-header__button md-logo" aria-label="DecisionTrace" data-md-component="logo">
+      
+  <img src="../assets/mark-on-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DecisionTrace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Use with your AI agents
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Liquicent/liquicent-decisiontrace" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DecisionTrace" class="md-nav__button md-logo" aria-label="DecisionTrace" data-md-component="logo">
+      
+  <img src="../assets/mark-on-dark.svg" alt="logo">
+
+    </a>
+    DecisionTrace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Liquicent/liquicent-decisiontrace" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-way-fits-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which way fits you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-agents-you-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Agents you are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Agents you are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recording-rules-exceptions-and-approvals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording rules, exceptions and approvals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#without-the-anthropic-or-openai-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without the Anthropic or OpenAI SDK
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-agents-that-are-already-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Agents that are already running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-agents-inside-claude-code-claude-desktop-or-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Agents inside Claude Code, Claude Desktop or Cursor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Agents inside Claude Code, Claude Desktop or Cursor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-desktop-cursor-and-other-mcp-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Desktop, Cursor and other MCP clients
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-agents-one-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several agents, one store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-that-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check that it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Adapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/claude-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP (Claude Desktop, Cursor)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/sdk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anthropic & OpenAI SDKs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/otel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/self-hosted-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-hosted MCP (teams)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recall (why, similar, ask)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outcomes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outcome detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verified work units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy & security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../out-of-scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's out of scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-way-fits-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which way fits you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-agents-you-are-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Agents you are building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Agents you are building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recording-rules-exceptions-and-approvals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording rules, exceptions and approvals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#without-the-anthropic-or-openai-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without the Anthropic or OpenAI SDK
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-agents-that-are-already-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Agents that are already running
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-agents-inside-claude-code-claude-desktop-or-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Agents inside Claude Code, Claude Desktop or Cursor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Agents inside Claude Code, Claude Desktop or Cursor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-desktop-cursor-and-other-mcp-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claude Desktop, Cursor and other MCP clients
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-agents-one-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several agents, one store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-that-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check that it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="use-decisiontrace-with-your-ai-agents">Use DecisionTrace with your AI agents<a class="headerlink" href="#use-decisiontrace-with-your-ai-agents" title="Permanent link">&para;</a></h1>
+<p>DecisionTrace works like a flight recorder for AI agents. Each time an agent makes a
+choice, it keeps a record: what it was asked, what it looked at, which rules passed or
+failed, who granted an exception, what it considered and turned down, who approved, and
+which model did the work. Later you ask <code>dt why</code> and get the full account in plain English.</p>
+<p>Records stay in a local store (<code>~/.decisiontrace</code>, or wherever <code>DT_HOME</code> points). Secrets
+and personal data are redacted before anything is written, and model reasoning is never
+stored.</p>
+<p>There are three ways to connect an agent. Pick the one that matches how your agent runs.</p>
+<h2 id="which-way-fits-you">Which way fits you<a class="headerlink" href="#which-way-fits-you" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Your agent</th>
+<th>Way to connect</th>
+<th>Code change</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You are building it in Python with the Anthropic or OpenAI SDK</td>
+<td><a href="#1-agents-you-are-building">1. Wrap the SDK client</a></td>
+<td>One line, plus optional calls for rules and approvals</td>
+<td><a href="../adapters/sdk/">SDKs</a></td>
+</tr>
+<tr>
+<td>You are building it without those SDKs, or in your own framework</td>
+<td><a href="#without-the-anthropic-or-openai-sdk">1. Record a decision block</a></td>
+<td>A <code>with dt.decision(...)</code> block</td>
+<td><a href="../adapters/sdk/#without-an-sdk">SDKs</a></td>
+</tr>
+<tr>
+<td>It is already running and sends OpenTelemetry traces</td>
+<td><a href="#2-agents-that-are-already-running">2. Send its traces to DecisionTrace</a></td>
+<td>None, only a setting</td>
+<td><a href="../adapters/otel/">OpenTelemetry</a></td>
+</tr>
+<tr>
+<td>It runs inside Claude Code</td>
+<td><a href="#claude-code">3. Install the add-on</a></td>
+<td>None</td>
+<td><a href="../adapters/claude-code/">Claude Code</a></td>
+</tr>
+<tr>
+<td>It runs inside Claude Desktop, Cursor or another MCP client</td>
+<td><a href="#claude-desktop-cursor-and-other-mcp-clients">3. Add the MCP server</a></td>
+<td>None</td>
+<td><a href="../adapters/mcp/">MCP</a></td>
+</tr>
+<tr>
+<td>Several agents or a whole team should share one store</td>
+<td><a href="#several-agents-one-store">A shared server</a></td>
+<td>Depends on the way above</td>
+<td><a href="../adapters/self-hosted-mcp/">Self-hosted MCP</a></td>
+</tr>
+</tbody>
+</table>
+<p>All three start the same way:</p>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span>liquicent-decisiontrace<span class="w">   </span><span class="c1"># or: uv tool install liquicent-decisiontrace</span>
+dt<span class="w"> </span>init<span class="w">                                </span><span class="c1"># creates the store; safe to run again</span>
+</code></pre></div>
+<p>Inside a project's virtual environment, <code>pip install liquicent-decisiontrace</code> works too.
+<a href="../getting-started/">Getting started</a> covers Python versions and the
+"externally-managed-environment" message.</p>
+<h2 id="1-agents-you-are-building">1. Agents you are building<a class="headerlink" href="#1-agents-you-are-building" title="Permanent link">&para;</a></h2>
+<p>Wrap the client you already create. Nothing else in the agent changes:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">decisiontrace</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">wrap</span><span class="p">(</span><span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">(),</span> <span class="n">agent</span><span class="o">=</span><span class="s2">"refunds"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"refund.approve"</span><span class="p">)</span>
+<span class="c1"># also works with anthropic.AsyncAnthropic(), openai.OpenAI(), openai.AsyncOpenAI()</span>
+</code></pre></div>
+<p><code>agent</code> names the agent in every record, so you can tell agents apart later. <code>kind</code> is the
+type of decision, used by <code>dt log --kind</code> and by <code>dt similar</code>. Both are optional.</p>
+<p>Each tool-use loop, from the first user message until the model stops calling tools,
+becomes one decision. DecisionTrace records the request, the tools that ran (and any that
+failed), tools the model proposed but that never ran, the model and the token usage.
+Covered calls: Anthropic <code>messages.create</code>, <code>messages.parse</code>, <code>messages.stream</code> and their
+<code>beta</code> versions, including the SDK's tool runner; OpenAI Chat Completions and Responses.</p>
+<h3 id="recording-rules-exceptions-and-approvals">Recording rules, exceptions and approvals<a class="headerlink" href="#recording-rules-exceptions-and-approvals" title="Permanent link">&para;</a></h3>
+<p>Your code still enforces its own rules. From inside a tool, tell DecisionTrace what
+happened, so the record shows <em>why</em> the agent was allowed to act:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">issue_refund</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">:</span>
+        <span class="n">dt</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">"refund.max_auto_amount"</span><span class="p">,</span> <span class="s2">"fail"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> &gt; $500"</span><span class="p">,</span> <span class="n">enforced</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">approved_by_lead</span><span class="p">(</span><span class="n">order_id</span><span class="p">):</span>
+            <span class="n">dt</span><span class="o">.</span><span class="n">approval</span><span class="p">(</span><span class="s2">"rejected"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"denied"</span><span class="p">}</span>
+        <span class="n">dt</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"refund.max_auto_amount"</span><span class="p">,</span> <span class="s2">"carrier damage"</span><span class="p">,</span> <span class="n">granted_by</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">)</span>
+        <span class="n">dt</span><span class="o">.</span><span class="n">approval</span><span class="p">(</span><span class="s2">"approved"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">)</span>
+    <span class="n">dt</span><span class="o">.</span><span class="n">reject</span><span class="p">(</span><span class="s2">"partial_refund"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"human"</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"customer asked for the full amount"</span><span class="p">)</span>
+    <span class="o">...</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dt.policy(policy_id, result, detail=None, enforced=False)</code></td>
+<td>a rule that was checked, with <code>pass</code> or <code>fail</code></td>
+</tr>
+<tr>
+<td><code>dt.exception(policy_id, reason, granted_by)</code></td>
+<td>a rule that was waived, and who waived it</td>
+</tr>
+<tr>
+<td><code>dt.approval(step="approved", by="user", detail=None)</code></td>
+<td>an approval step, such as <code>requested</code>, <code>approved</code> or <code>rejected</code></td>
+</tr>
+<tr>
+<td><code>dt.reject(name, by="model", reason=None)</code></td>
+<td>an option that was considered and turned down (<code>by</code> is <code>model</code>, <code>human</code>, <code>policy</code> or <code>system</code>)</td>
+</tr>
+<tr>
+<td><code>dt.context(type, ref, summary=None)</code></td>
+<td>an input the decision was based on, such as an order or a ticket</td>
+</tr>
+</tbody>
+</table>
+<p>These calls attach to the decision being recorded and do nothing outside one.</p>
+<h3 id="without-the-anthropic-or-openai-sdk">Without the Anthropic or OpenAI SDK<a class="headerlink" href="#without-the-anthropic-or-openai-sdk" title="Permanent link">&para;</a></h3>
+<p>Use a <code>with</code> block around the decision. It is written when the block ends, and marked
+<code>failed</code> if the block raises:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">decisiontrace</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+
+<span class="k">with</span> <span class="n">dt</span><span class="o">.</span><span class="n">decision</span><span class="p">(</span>
+    <span class="s2">"refund.approve"</span><span class="p">,</span>
+    <span class="n">intent</span><span class="o">=</span><span class="s2">"Refund $850 for order 7731"</span><span class="p">,</span>
+    <span class="n">agent</span><span class="o">=</span><span class="s2">"refunds"</span><span class="p">,</span>
+    <span class="n">on_behalf_of</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">,</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">d</span><span class="p">:</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">context</span><span class="p">(</span><span class="s2">"order"</span><span class="p">,</span> <span class="s2">"shop:7731"</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="s2">"arrived crushed"</span><span class="p">)</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">"refund.max_auto_amount"</span><span class="p">,</span> <span class="s2">"fail"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">"$850 &gt; $500"</span><span class="p">,</span> <span class="n">enforced</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"refund.max_auto_amount"</span><span class="p">,</span> <span class="s2">"carrier damage"</span><span class="p">,</span> <span class="n">granted_by</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">)</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">approval</span><span class="p">(</span><span class="s2">"approved"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"Meera (support lead)"</span><span class="p">)</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">reject</span><span class="p">(</span><span class="s2">"partial_refund"</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="s2">"human"</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"customer asked for the full amount"</span><span class="p">)</span>
+    <span class="n">d</span><span class="o">.</span><span class="n">action</span><span class="p">(</span><span class="s2">"stripe.refunds.create"</span><span class="p">,</span> <span class="n">summary</span><span class="o">=</span><span class="s2">"Full refund $850"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"api_call"</span><span class="p">)</span>
+</code></pre></div>
+<p>Recording never raises into your agent. If something goes wrong, it is written to
+<code>~/.decisiontrace/recorder-errors.log</code> and the agent carries on.</p>
+<p>Try it without an API key: <code>uv run python examples/refund_agent.py</code> from a clone of this
+repository.</p>
+<h2 id="2-agents-that-are-already-running">2. Agents that are already running<a class="headerlink" href="#2-agents-that-are-already-running" title="Permanent link">&para;</a></h2>
+<p>If the agent, or the framework it is built on, already sends OpenTelemetry traces with the
+GenAI conventions (<code>gen_ai.*</code> attributes), you don't touch its code. You point its traces at
+DecisionTrace.</p>
+<p><strong>Step 1.</strong> Start the receiver on the machine that will keep the records:</p>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">'liquicent-decisiontrace[otel]'</span><span class="w">   </span><span class="c1"># [otel] adds protobuf, the default for most exporters</span>
+dt<span class="w"> </span>ingest-otel<span class="w">                                 </span><span class="c1"># listens on http://127.0.0.1:4318/v1/traces</span>
+</code></pre></div>
+<p>Use <code>--port</code> to pick another port. Keep it running as a service, the way you run other
+long-lived processes. The receiver has no token, so if agents on other machines send to
+it, use <code>--host</code> only on a private network.</p>
+<p><strong>Step 2.</strong> Point the agent's exporter at it, then restart the agent:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="o">=</span>http://localhost:4318
+</code></pre></div>
+<p>If your traces already go through an OpenTelemetry Collector to another backend, add
+DecisionTrace as a second exporter instead, so both keep receiving them:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">exporters</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">otlphttp/decisiontrace</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://127.0.0.1:4318</span><span class="w">   </span><span class="c1"># where dt ingest-otel listens</span>
+
+<span class="nt">service</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pipelines</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">traces</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">exporters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">otlp/your-backend</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">otlphttp/decisiontrace</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p><strong>What becomes a decision.</strong> Each agent run (an <code>invoke_agent</code> span, or else the trace's
+root span) becomes one decision. Tool spans become actions, and the model, token usage,
+agent name and conversation id are filled in from the span attributes.</p>
+<p><strong>Adding rules and approvals (optional).</strong> If you can add span events, name them
+<code>decisiontrace.policy</code>, <code>decisiontrace.exception</code>, <code>decisiontrace.approval</code> or
+<code>decisiontrace.rejected</code>, and set the attributes <code>decisiontrace.intent</code> and
+<code>decisiontrace.decision_kind</code> on the agent span. The full mapping is in
+<a href="../adapters/otel/">OpenTelemetry</a>.</p>
+<p>DecisionTrace never reads message bodies, system instructions or tool results from spans,
+and it hashes tool arguments. Sending the same spans twice does not create duplicates.</p>
+<p>Saved spans from a collector's file exporter can be loaded with
+<code>dt ingest-otel --file spans.json</code>. Example: <code>uv run python examples/otel_agent.py</code>.</p>
+<h2 id="3-agents-inside-claude-code-claude-desktop-or-cursor">3. Agents inside Claude Code, Claude Desktop or Cursor<a class="headerlink" href="#3-agents-inside-claude-code-claude-desktop-or-cursor" title="Permanent link">&para;</a></h2>
+<h3 id="claude-code">Claude Code<a class="headerlink" href="#claude-code" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class="w">                     </span><span class="c1"># every project</span>
+dt<span class="w"> </span>install<span class="w"> </span>claude-code<span class="w"> </span>--scope<span class="w"> </span>project<span class="w">     </span><span class="c1"># only this repository, committed</span>
+</code></pre></div>
+<p>Restart Claude Code and work as usual. Hooks record every turn: your request, the files
+read and changed, permission checks, what you approved or denied, and the git commit before
+and after. Claude also logs decisions that involve a rule, limit, exception, approval or a
+choice between options on its own, with no prompt to add. Subagents get their own linked
+decisions.</p>
+<p>Prefer plugins? In Claude Code run <code>/plugin marketplace add Liquicent/liquicent-decisiontrace</code>
+and then <code>/plugin install decisiontrace@decisiontrace</code>. Use the plugin or
+<code>dt install claude-code</code>, not both. Details: <a href="../adapters/claude-code/">Claude Code</a>.</p>
+<h3 id="claude-desktop-cursor-and-other-mcp-clients">Claude Desktop, Cursor and other MCP clients<a class="headerlink" href="#claude-desktop-cursor-and-other-mcp-clients" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>dt<span class="w"> </span>install<span class="w"> </span>claude-desktop
+dt<span class="w"> </span>install<span class="w"> </span>cursor
+</code></pre></div>
+<p>Restart the app. DecisionTrace runs as an MCP server with three tools: <code>record</code>, <code>recall</code>
+(past decisions like this one) and <code>outcome</code>. The model logs decisions on its own, and you
+can ask things like <em>"How did we handle the last refund over the limit?"</em></p>
+<p>Any other MCP client can start the server with <code>uvx liquicent-decisiontrace</code>, or print its
+settings with <code>dt mcp --config cursor</code>. Details: <a href="../adapters/mcp/">MCP</a>.</p>
+<p><code>dt auto off</code> stops the model from logging on its own in all of these; <code>dt auto on</code> turns it
+back on. <code>dt uninstall claude-code</code> (or <code>claude-desktop</code>, <code>cursor</code>) stops recording and keeps
+what was recorded.</p>
+<h2 id="several-agents-one-store">Several agents, one store<a class="headerlink" href="#several-agents-one-store" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>On one machine.</strong> Point every agent at the same store with <code>DT_HOME</code>
+  (for example <code>DT_HOME=/srv/decisiontrace</code>). Several processes can write to it at once.</li>
+<li><strong>Agents that send OpenTelemetry traces.</strong> Send them all to one <code>dt ingest-otel</code>. Each
+  record keeps the agent's name from <code>gen_ai.agent.name</code>.</li>
+<li><strong>A team, or Claude.ai and ChatGPT workspaces.</strong> Run <code>dt mcp --http</code> on your own server,
+  with a token, and connect Claude.ai, ChatGPT, Claude Code and your own MCP agents to it.
+  Setup, Docker and security: <a href="../adapters/self-hosted-mcp/">Self-hosted MCP</a>.</li>
+</ul>
+<p>Give each agent its own name (<code>agent=</code> in the SDK, <code>gen_ai.agent.name</code> in traces) so its
+decisions are easy to find later.</p>
+<h2 id="check-that-it-works">Check that it works<a class="headerlink" href="#check-that-it-works" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>dt<span class="w"> </span>log<span class="w">                        </span><span class="c1"># recent decisions, newest first</span>
+dt<span class="w"> </span>why<span class="w"> </span>&lt;id&gt;<span class="w">                   </span><span class="c1"># the full account of one decision</span>
+dt<span class="w"> </span>similar<span class="w"> </span>&lt;id&gt;<span class="w">               </span><span class="c1"># past decisions like it</span>
+dt<span class="w"> </span>ask<span class="w"> </span><span class="s2">"which refunds went over the limit this week?"</span>
+dt<span class="w"> </span>verify<span class="w">                     </span><span class="c1"># check the store has not been tampered with</span>
+</code></pre></div>
+<p>Nothing in <code>dt log</code>? For Claude Code run <code>dt drain</code>, and check
+<code>~/.decisiontrace/hook-errors.log</code>. For the SDK, check
+<code>~/.decisiontrace/recorder-errors.log</code>. Make sure the agent and <code>dt</code> use the same <code>DT_HOME</code>.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Record what happened afterwards: <a href="../outcomes/">Outcome detection</a></li>
+<li>What each field means: <a href="../concepts/">Concepts</a></li>
+<li>What is stored and what is not: <a href="../privacy/">Privacy &amp; security</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -339,6 +339,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use with your AI agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../concepts/" class="md-nav__link">
         
   
@@ -381,10 +435,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -402,8 +456,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -910,19 +964,34 @@
 </tr>
 </tbody>
 </table>
-<p>The server ships instructions telling the model to recall before rule/limit/exception
-decisions and to record facts only — never secrets or its own reasoning. Everything is
-redacted before it reaches the local store.</p>
+<p>Logging is automatic by default: the server's instructions and the <code>record</code> and <code>recall</code>
+tool descriptions tell the model to log decisions that involve a rule, limit, exception,
+approval or a choice between options on its own, without being asked, and to recall
+precedents first. You don't add a prompt or a custom instruction. The model is told to
+record facts only, never secrets or its own reasoning, and everything is redacted before it
+reaches the local store.</p>
+<p><code>dt auto off</code> (or <code>DT_AUTO_RECORD=0</code> in the server's environment) switches the server to
+record only when asked; <code>dt auto on</code> switches it back. Restart the app after changing it.</p>
 <h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>dt<span class="w"> </span>install<span class="w"> </span>claude-desktop<span class="w">      </span><span class="c1"># writes claude_desktop_config.json (backup kept)</span>
 dt<span class="w"> </span>install<span class="w"> </span>cursor<span class="w">              </span><span class="c1"># writes ~/.cursor/mcp.json</span>
 dt<span class="w"> </span>mcp<span class="w"> </span>--config<span class="w"> </span>claude-code<span class="w">    </span><span class="c1"># prints: claude mcp add --scope user decisiontrace -- …</span>
 </code></pre></div>
-<p>Restart the app. Then ask, for example: <em>"How did we handle the last refund over the
+<p>Restart the app. Decisions are now logged as they are made. You can also ask, for example: <em>"How did we handle the last refund over the
 limit?"</em> — the model calls <code>recall</code> and answers with the past decision, who waived the
 limit and why.</p>
-<p>To print the JSON for any other MCP client: <code>dt mcp --config cursor</code>.
+<p>To print the JSON for any other MCP client: <code>dt mcp --config cursor</code>.</p>
+<p>Without installing anything first, any MCP client that runs commands can start the server
+with <code>uvx liquicent-decisiontrace</code> (needs <a href="https://docs.astral.sh/uv/">uv</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"decisiontrace"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uvx"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"liquicent-decisiontrace"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>The server is listed in the official MCP Registry as <code>io.github.Liquicent/decisiontrace</code>
+(<code>server.json</code> at the repository root), and the repository's <code>Dockerfile</code> runs the same
+stdio server in a container for directories that inspect servers that way.
 Remove with <code>dt uninstall claude-desktop</code> / <code>dt uninstall cursor</code>.</p>
+<p>To upgrade: after <code>pipx upgrade liquicent-decisiontrace</code>, restart the app. With <code>uvx</code>,
+write <code>liquicent-decisiontrace@latest</code> in <code>args</code> (or run <code>uvx --refresh liquicent-decisiontrace</code>
+once), because <code>uvx</code> otherwise keeps using the version it cached. See <a href="../../upgrading/">Upgrading</a>.</p>
 <h2 id="example-recall-result">Example <code>recall</code> result<a class="headerlink" href="#example-recall-result" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"precedents"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
