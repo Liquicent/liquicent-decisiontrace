@@ -16,6 +16,7 @@ dt why <id | file | commit>
 ```
 
 - New here? [Getting started](getting-started.md)
+- Connecting your own agents? [Use DecisionTrace with your AI agents](agents.md)
 - What exactly is recorded? [Concepts](concepts.md)
 - Using an SDK, MCP or OpenTelemetry? [Adapters](adapters/claude-code.md)
 - Worried about what's stored? [Privacy & security](privacy.md)

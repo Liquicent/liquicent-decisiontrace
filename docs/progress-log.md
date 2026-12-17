@@ -458,3 +458,14 @@ Liquicent (phase 3) start in private repos and read this store.
   to its turn; the guidance also didn't name rules the user sets for a feature. Now the turn
   takes the logged decision's kind and links to it, and the guidance names business rules.
 - README carries his quote; Praveen to confirm the attribution before merging.
+
+
+## 2026-12-17 — Guide for connecting AI agents
+
+- Added `docs/agents.md`: one page for anyone arriving at the repo, with a "which way fits
+  you" table and steps for the SDK wrapper, `dt ingest-otel`, and Claude Code / Desktop /
+  Cursor, plus several agents sharing one store. Commands and calls checked against the CLI
+  and `decisiontrace.recorder`.
+- README gets a short "Use it with your AI agents" section; docs nav, home page and user
+  guide link to the page. No code changed.
+- Waiting on Praveen: review and merge.

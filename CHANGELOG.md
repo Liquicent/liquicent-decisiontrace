@@ -6,7 +6,10 @@ All notable changes to this project are documented here. The schema has its own 
 
 ## Unreleased
 
-Nothing yet.
+- Docs: new page, [Use DecisionTrace with your AI agents](docs/agents.md), with the three
+  ways to connect an agent (SDK wrapper, OpenTelemetry traces, Claude Code / Claude Desktop /
+  Cursor) and how several agents share one store. Linked from the README, home page and user
+  guide.
 
 ## 0.1.2 — 2026-12-17
 

@@ -89,6 +89,21 @@ uv run python examples/refund_agent.py     # an agent refunds $850, over a $500 
 uv run dt why "$(uv run dt log -n 1 | awk '{print $3}')"
 ```
 
+## Use it with your AI agents
+
+Three ways to connect an agent today:
+
+1. **Agents you are building:** `client = dt.wrap(anthropic.Anthropic())` (or OpenAI). Each
+   tool-use loop becomes a decision; add `dt.policy`, `dt.exception` and `dt.approval` from
+   inside your tools to record rules and sign-offs.
+2. **Agents already running:** if they send OpenTelemetry GenAI traces, run `dt ingest-otel`
+   and point their exporter at it. No code change.
+3. **Agents inside Claude Code, Claude Desktop or Cursor:** `dt install claude-code`
+   (or `claude-desktop`, `cursor`). Decisions are logged automatically.
+
+Step-by-step setup for each, and for several agents sharing one store:
+[Use DecisionTrace with your AI agents](docs/agents.md).
+
 ## Where decisions come from
 
 | You use | Do this | Guide |
