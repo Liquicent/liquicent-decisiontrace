@@ -138,7 +138,7 @@ reveals. Liquicent learns.*
 
 ## Status
 
-0.1.1 on PyPI, alpha. Docs: <https://liquicent.github.io/liquicent-decisiontrace/>.
+0.1.2 on PyPI, alpha. Docs: <https://liquicent.github.io/liquicent-decisiontrace/>.
 Built in the open: [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md),
 [docs/progress-log.md](docs/progress-log.md), [CHANGELOG.md](CHANGELOG.md).
 
