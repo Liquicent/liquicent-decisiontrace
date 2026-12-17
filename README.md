@@ -89,20 +89,79 @@ uv run python examples/refund_agent.py     # an agent refunds $850, over a $500 
 uv run dt why "$(uv run dt log -n 1 | awk '{print $3}')"
 ```
 
-## Use it with your AI agents
+## Works with your AI agents
 
-Three ways to connect an agent today:
+Record why each agent acted, whether you're building it, already running it, or using it
+inside your coding tools. Records stay on your machine. Every setup starts with the same
+two commands:
 
-1. **Agents you are building:** `client = dt.wrap(anthropic.Anthropic())` (or OpenAI). Each
-   tool-use loop becomes a decision; add `dt.policy`, `dt.exception` and `dt.approval` from
-   inside your tools to record rules and sign-offs.
-2. **Agents already running:** if they send OpenTelemetry GenAI traces, run `dt ingest-otel`
-   and point their exporter at it. No code change.
-3. **Agents inside Claude Code, Claude Desktop or Cursor:** `dt install claude-code`
-   (or `claude-desktop`, `cursor`). Decisions are logged automatically.
+```bash
+pipx install liquicent-decisiontrace   # or: uv tool install liquicent-decisiontrace
+dt init                                # creates the store; safe to run again
+```
 
-Step-by-step setup for each, and for several agents sharing one store:
-[Use DecisionTrace with your AI agents](docs/agents.md).
+| Your agent | How to connect | Code change |
+|---|---|---|
+| You're building it with the Anthropic or OpenAI SDK | [Wrap the client](#agents-youre-building) | One line |
+| It's already running and sends OpenTelemetry traces | [Send its traces to `dt ingest-otel`](#agents-that-are-already-running) | None |
+| It runs in Claude Code, Claude Desktop or Cursor | [`dt install`](#agents-in-claude-code-claude-desktop-or-cursor) | None |
+
+### Agents you're building
+
+Wrap your Anthropic or OpenAI client and each tool-use loop is saved as one decision. Add a
+line inside a tool to record the rule it checked, any exception and who approved it.
+
+```python
+import anthropic
+import decisiontrace as dt
+
+client = dt.wrap(anthropic.Anthropic(), agent="refunds", kind="refund.approve")
+
+
+def issue_refund(order_id: str, amount: int) -> dict:
+    if amount > 500:
+        dt.policy("refund.max_auto_amount", "fail", detail=f"${amount} > $500", enforced=True)
+        dt.exception("refund.max_auto_amount", "carrier damage", granted_by="Meera (support lead)")
+        dt.approval("approved", by="Meera (support lead)")
+    ...
+```
+
+`dt.wrap` also takes `AsyncAnthropic`, `openai.OpenAI` and `AsyncOpenAI`. Not using those
+SDKs? Put the work in a `with dt.decision(...)` block instead.
+
+### Agents that are already running
+
+If your agent already sends OpenTelemetry GenAI traces, point them at DecisionTrace. No code
+changes.
+
+```bash
+pipx install 'liquicent-decisiontrace[otel]'
+dt ingest-otel                                    # listens on http://127.0.0.1:4318
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318   # in the agent's environment
+```
+
+Already sending traces through an OpenTelemetry Collector? Add DecisionTrace as a second
+exporter, and your current tracing tool keeps getting the same traces.
+
+### Agents in Claude Code, Claude Desktop or Cursor
+
+One command adds DecisionTrace, and decisions are recorded automatically as you work.
+
+```bash
+dt install claude-code
+dt install claude-desktop
+dt install cursor
+```
+
+### Running many agents?
+
+Point them at one shared store (`DT_HOME`), one `dt ingest-otel` receiver, or a team server
+you host yourself with `dt mcp --http`. Give each agent its own name (`agent=` in the SDK,
+`gen_ai.agent.name` in traces) so its decisions are easy to find later.
+
+**[Read the full agents guide](docs/agents.md)**, also on the
+[docs site](https://liquicent.github.io/liquicent-decisiontrace/agents/), for step-by-step
+setup, the Collector config and a shared team store.
 
 ## Where decisions come from
 
