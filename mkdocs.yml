@@ -28,6 +28,7 @@ nav:
   - Home: index.md
   - Getting started: getting-started.md
   - User guide: user-guide.md
+  - Use with your AI agents: agents.md
   - Upgrading: upgrading.md
   - Concepts: concepts.md
   - Adapters:

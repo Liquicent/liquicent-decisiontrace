@@ -39,6 +39,8 @@ Pick the tool you already use:
 | An agent already traced with OpenTelemetry | `dt ingest-otel` | GenAI spans become decisions, with no code change |
 | A team on Claude.ai, ChatGPT or Claude Code | A self-hosted server | One connector URL for everyone; see [section 7](#7-teams-one-shared-server) |
 
+For step-by-step setup of each way, see [Use DecisionTrace with your AI agents](agents.md).
+
 Then work as usual. You don't add a prompt or a custom instruction: logging is automatic
 from the next session. `dt auto off` stops Claude from logging decisions on its own (hooks
 still record tool calls), and `dt auto on` turns it back on. `dt uninstall claude-code`
