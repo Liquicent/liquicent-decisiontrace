@@ -846,6 +846,116 @@ def drain() -> None:
     )
 
 
+# -- DecisionTrace Cloud (optional) ----------------------------------------------------------
+
+ServerOption = Annotated[
+    str | None,
+    typer.Option(
+        "--server",
+        help="DecisionTrace Cloud address, e.g. https://cloud.example.com "
+        "[default: DT_CLOUD_SERVER, then [cloud] server in config.toml]",
+    ),
+]
+
+
+@app.command()
+def login(server: ServerOption = None) -> None:
+    """Optional: sign this machine in to DecisionTrace Cloud, the Liquicent team version.
+
+    Shows a short code to approve in the browser, then keeps a token in the store directory,
+    readable by you only. Nothing is sent until you run `dt sync`."""
+    from decisiontrace import cloud
+
+    config = _config()
+    address = server or cloud.configured_server(config.home)
+    if not address:
+        _fail(
+            "no DecisionTrace Cloud address set. Use dt login --server <address> "
+            f"(your team admin has it), or set {cloud.SERVER_ENV}. "
+            f"About the team version: {cloud.TEAMS_URL}"
+        )
+    try:
+        creds = cloud.login(config.home, address, printer=typer.echo)
+    except cloud.CloudError as exc:
+        _fail(str(exc))
+    typer.echo(f"Signed in to {creds.team or creds.server}. Send your records with: dt sync")
+
+
+@app.command()
+def logout() -> None:
+    """Sign this machine out of DecisionTrace Cloud and delete its token. Local records stay."""
+    from decisiontrace import cloud
+
+    try:
+        _, message = cloud.logout(_config().home)
+    except cloud.CloudError as exc:
+        _fail(str(exc))
+    typer.echo(message)
+
+
+@app.command()
+def sync(
+    show_status: Annotated[
+        bool,
+        typer.Option("--status", help="Show what the server has and what is waiting; send nothing"),
+    ] = False,
+    batch_size: Annotated[
+        int, typer.Option("--batch-size", min=1, max=1000, help="Records per upload")
+    ] = 1000,
+) -> None:
+    """Send this store's records to DecisionTrace Cloud (after `dt login`).
+
+    Sends only what the server doesn't have, oldest first, with the hash chain, so it is safe
+    to run again at any time. Records stay on this machine either way."""
+    from decisiontrace import cloud
+
+    config = _config()
+    try:
+        creds = cloud.require_credentials(config.home)
+    except cloud.CloudError as exc:
+        _fail(str(exc))
+    with _open_store(drain_first=True) as store:
+        try:
+            if show_status:
+                head = cloud.status(creds)
+                seq = cloud.start_position(store, str(head.get("chain_head") or ""))
+                typer.echo(f"Team:    {head.get('team') or creds.team}")
+                typer.echo(f"Server:  {creds.server}")
+                typer.echo(f"On the server from this machine: {head.get('records', '?')} records")
+                typer.echo(f"Waiting to send: {store.count_after(seq)} records")
+                for line in cloud.describe_limits(
+                    head.get("usage") or {}, head.get("limits") or {}
+                ):
+                    typer.echo(f"  {line}")
+                if head.get("notice"):
+                    typer.echo(f"Note: {head['notice']}")
+                return
+            result = cloud.sync(store, creds, batch_size=batch_size, printer=typer.echo)
+        except cloud.CloudError as exc:
+            _fail(str(exc))
+    team = creds.team or creds.server
+    if result.sent == 0 and not result.paused:
+        typer.echo(f"Up to date: {team} has every record from this store.")
+    else:
+        typer.echo(
+            f"Sent {result.accepted} records to {team}"
+            + (f" ({result.skipped} it already had)" if result.skipped else "")
+            + "."
+        )
+    if result.notice:
+        typer.echo(f"Note: {result.notice}")
+    if result.paused:
+        why = cloud.PAUSE_HELP.get(result.reason or "", "Your team is past its plan.")
+        typer.echo(
+            f"Paused: {why} {result.waiting} records wait on this machine and go up in order "
+            "the next time you run dt sync after the team pays or removes an agent.",
+            err=True,
+        )
+        if result.message:
+            typer.echo(result.message, err=True)
+        raise typer.Exit(code=3)
+
+
 def _problems(data: Any) -> list[str]:
     problems = schema_errors(data)
     if not problems:

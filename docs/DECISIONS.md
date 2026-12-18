@@ -63,3 +63,12 @@ URLs. The shared MCP server (`dt mcp --http` with a token, `deploy/self-hosted-m
 removed in 0.2.0, and team features (shared store, per-person sign-in, dashboard, audit
 views, workspace connectors) live only in Liquicent's team version, in a separate closed
 repository. Released versions keep Apache-2.0.
+
+## D8 — Optional client for the team version (2026-12-18)
+
+The open-source package may include a client that sends this store's records to Liquicent's
+team version (`dt login`, `dt sync`, `dt logout`), at Praveen's request. The server stays in
+the closed repository. The client has no built-in server address, sends nothing unless the
+person runs it, requires `https://` except for this machine, and uploads exactly what
+`dt export` writes, so the hash chain stays checkable. D7 still holds: nothing in this
+package listens beyond this machine or serves a team.

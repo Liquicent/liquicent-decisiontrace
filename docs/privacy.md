@@ -3,8 +3,11 @@
 ## Never leaves your machine
 
 No account, no server, no telemetry. The only network calls are ones you ask for:
-`dt ask --llm` (sends the matching, redacted records to Anthropic) and the one-time model
-download if you enable embeddings.
+`dt ask --llm` (sends the matching, redacted records to Anthropic), the one-time model
+download if you enable embeddings, and, if your team uses DecisionTrace Cloud, `dt login`
+and `dt sync`, which send your records (as `dt export` writes them, already redacted) to the
+server address you give ([Sync to DecisionTrace Cloud](cloud-sync.md)). There is no
+built-in server address.
 
 ## Redacted before anything is written
 

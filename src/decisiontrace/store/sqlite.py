@@ -435,6 +435,26 @@ class Store:
         """(record count, head hash) -- publish the head hash to anchor the chain."""
         return self.count(), self._head_hash()
 
+    def seq_of_hash(self, digest: str) -> int | None:
+        """The position of the record with this chain hash, or None if this store lacks it."""
+        if digest == GENESIS:
+            return 0
+        row = self._conn.execute("SELECT seq FROM records WHERE hash = ?", (digest,)).fetchone()
+        return int(row[0]) if row else None
+
+    def records_after(self, seq: int) -> Iterator[AnyRecord]:
+        """Every record after position ``seq``, oldest first (what ``dt sync`` still has to send)."""
+        rows = self._conn.execute(
+            "SELECT body, prev_hash, hash FROM records WHERE seq > ? ORDER BY seq", (seq,)
+        )
+        for row in rows:
+            yield self._row_to_record(row)
+
+    def count_after(self, seq: int) -> int:
+        return int(
+            self._conn.execute("SELECT COUNT(*) FROM records WHERE seq > ?", (seq,)).fetchone()[0]
+        )
+
     def export_jsonl(self, out: IO[str]) -> int:
         n = 0
         for rec in self.records(newest_first=False):

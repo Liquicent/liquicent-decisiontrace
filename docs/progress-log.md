@@ -496,3 +496,19 @@ Liquicent (phase 3) start in private repos and read this store.
   CHANGELOG dated; Upgrading section renamed "To 0.2.0" with per-setup steps.
 - Waiting on Praveen: merge, then publish release v0.2.0 on GitHub (PyPI + MCP Registry),
   then republish the docs site.
+
+
+## 2026-12-18 — dt login and dt sync
+
+- New `decisiontrace.cloud` and commands `dt login`, `dt sync` (`--status`, `--batch-size`)
+  and `dt logout`, matching the DecisionTrace Cloud API (device code sign-in,
+  `/v1/sync/status`, `/v1/sync` JSON Lines, `/v1/logout`). Standard library HTTP only, no
+  new dependency. Token file `cloud-credentials.json` (0600, same name and fields as the
+  Cloud repo's `dtcloud login`). No built-in address; https required except loopback.
+- Store: `seq_of_hash`, `records_after`, `count_after` so sync starts after the server's
+  chain head. Paused uploads (HTTP 402) exit 3 and leave the rest waiting.
+- Tests: `tests/test_cloud.py` against a stand-in server that recomputes every hash. Also
+  checked by hand against the real Cloud server on this machine (2,530 records in batches).
+- Docs: `docs/cloud-sync.md`, CLI reference, teams, privacy, out-of-scope, README,
+  CHANGELOG (Unreleased), DECISIONS D8.
+- Waiting on Praveen: review and merge. No version bump or release.
