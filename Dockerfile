@@ -1,6 +1,5 @@
 # DecisionTrace MCP server over stdio, for MCP directories that build and inspect servers
-# (Glama, the Docker MCP Catalog). For a shared team server over HTTP, use
-# deploy/self-hosted-mcp/Dockerfile instead.
+# (Glama, the Docker MCP Catalog).
 #   docker build -t decisiontrace .
 #   docker run -i --rm -v decisiontrace:/data decisiontrace
 FROM python:3.12-slim

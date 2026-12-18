@@ -63,7 +63,7 @@ Already on 0.1.0? `pipx upgrade liquicent-decisiontrace`, then run `dt install c
 again to get automatic logging; [Upgrading](docs/upgrading.md) has the steps for every setup.
 
 The [user guide](docs/user-guide.md) walks through setup, recording, recall, outcomes,
-verified work units and a shared team server, step by step.
+verified work units, step by step.
 
 Use Claude Code as usual: there is no prompt to add. Hooks record every turn, and Claude logs
 decisions that involve a rule, limit, exception, approval or choice between options on its
@@ -155,13 +155,13 @@ dt install cursor
 
 ### Running many agents?
 
-Point them at one shared store (`DT_HOME`), one `dt ingest-otel` receiver, or a team server
-you host yourself with `dt mcp --http`. Give each agent its own name (`agent=` in the SDK,
-`gen_ai.agent.name` in traces) so its decisions are easy to find later.
+On one machine, point them at one store (`DT_HOME`) or one `dt ingest-otel` receiver. Give
+each agent its own name (`agent=` in the SDK, `gen_ai.agent.name` in traces) so its decisions
+are easy to find later.
 
 **[Read the full agents guide](docs/agents.md)**, also on the
 [docs site](https://liquicent.github.io/liquicent-decisiontrace/agents/), for step-by-step
-setup, the Collector config and a shared team store.
+setup and the Collector config.
 
 ## Where decisions come from
 
@@ -170,10 +170,12 @@ setup, the Collector config and a shared team store.
 | Claude Code | `dt install claude-code` | [docs/adapters/claude-code.md](docs/adapters/claude-code.md) |
 | Claude Code, as a plugin | `/plugin marketplace add Liquicent/liquicent-decisiontrace`, then `/plugin install decisiontrace@decisiontrace` | [docs/adapters/claude-code.md](docs/adapters/claude-code.md#as-a-claude-code-plugin) |
 | Claude Desktop, Cursor, any MCP client | `dt install claude-desktop` / `dt install cursor`, or `uvx liquicent-decisiontrace` as the server command | [docs/adapters/mcp.md](docs/adapters/mcp.md) |
-| Claude.ai / ChatGPT workspaces, a whole team | `dt mcp --http` on your own server | [docs/adapters/self-hosted-mcp.md](docs/adapters/self-hosted-mcp.md) |
 | Anthropic or OpenAI SDK | `client = dt.wrap(client)` | [docs/adapters/sdk.md](docs/adapters/sdk.md) |
 | OpenTelemetry GenAI spans | `dt ingest-otel`, point your exporter at it | [docs/adapters/otel.md](docs/adapters/otel.md) |
 | Anything else | `with dt.decision(...) as d:` | [docs/adapters/sdk.md](docs/adapters/sdk.md#without-an-sdk) |
+
+DecisionTrace runs for one person on one machine. For a team sharing one store, with a
+sign-in for each person and a dashboard, see [DecisionTrace for teams](docs/teams.md).
 
 ## The record
 

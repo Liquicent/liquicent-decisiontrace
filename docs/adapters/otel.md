@@ -12,6 +12,10 @@ OTLP/HTTP JSON works out of the box; protobuf (the default for most exporters) n
 `pip install 'liquicent-decisiontrace[otel]'`. Files from a collector's file exporter:
 `dt ingest-otel --file spans.json`. Re-ingesting the same spans never duplicates.
 
+The receiver listens on this machine only (`--host` takes `127.0.0.1`, `::1` or
+`localhost`), so run it where the agent runs. For agents on several machines sharing one
+store, see [DecisionTrace for teams](../teams.md).
+
 | Span | DecisionTrace |
 |---|---|
 | `gen_ai.operation.name = invoke_agent` (else the trace root) | one decision; nested agents become linked decisions |

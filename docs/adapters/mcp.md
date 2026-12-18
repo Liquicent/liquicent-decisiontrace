@@ -71,4 +71,16 @@ once), because `uvx` otherwise keeps using the version it cached. See [Upgrading
 ```
 
 
-For a team, or for Claude.ai and ChatGPT workspace connectors, run the same tools on your own server: [self-hosted MCP](self-hosted-mcp.md).
+## Local HTTP
+
+Some MCP clients on your machine speak HTTP instead of stdio. For them, run the same tools
+over HTTP on this machine only:
+
+```bash
+dt mcp --http                      # http://127.0.0.1:8765/mcp
+dt mcp --http --port 9000 --tools record,outcome
+```
+
+It listens on a loopback address only (`127.0.0.1`, `::1` or `localhost`), answers requests
+from this machine only, and needs no token. It refuses any other address. To share decisions
+across a team, see [DecisionTrace for teams](../teams.md).

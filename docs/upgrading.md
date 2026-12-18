@@ -3,6 +3,24 @@
 Upgrading never touches your recorded decisions: the store is append-only and every
 version reads it as it is. What you need to do depends on how you set DecisionTrace up.
 
+## After 0.1.2 (one person on one machine)
+
+The next release makes the open-source DecisionTrace a tool for one person on one machine.
+Your recorded decisions are not touched. Most setups need nothing:
+
+| You set it up with | Do this |
+|---|---|
+| `dt install claude-code`, the plugin, `dt install claude-desktop` or `cursor`, `uvx liquicent-decisiontrace`, the SDK wrappers | Nothing beyond the usual upgrade |
+| `dt ingest-otel` on this machine (the default `127.0.0.1`) | Nothing |
+| `dt ingest-otel --host 0.0.0.0` (or another address) so agents on other machines can send to it | Run a receiver on each machine where agents run, or move to [DecisionTrace for teams](teams.md) |
+| `dt mcp --http` on this machine without a token | Nothing |
+| `dt mcp --http --token ...`, `DT_MCP_TOKEN`, or the Docker setup in `deploy/self-hosted-mcp/` | That shared server is removed. Stay on 0.1.2 for now, and see [DecisionTrace for teams](teams.md) |
+| A Claude.ai or ChatGPT workspace connector pointing at your server | No longer supported here: see [DecisionTrace for teams](teams.md) |
+
+Before you move a shared server's store anywhere, `dt export -o export.jsonl` (with that
+server's `DT_HOME`) writes every record to one file. Released versions up to 0.1.2 stay
+available on PyPI under Apache-2.0.
+
 ## To 0.1.2 (long requests kept whole)
 
 0.1.2 keeps a long request whole instead of cutting it at 400 characters, and files a

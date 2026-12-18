@@ -1,29 +1,22 @@
-"""Self-hosted MCP server over HTTP: the same tools as ``dt mcp``, for a whole company.
+"""MCP over HTTP on this machine only: the same tools as ``dt mcp``, for local clients that
+speak HTTP instead of stdio.
 
-Run it inside the company's own infrastructure (behind TLS) and connect Claude.ai or ChatGPT
-workspaces, Claude Code, or the company's own agents to it. Records stay in the company's
-store; nothing is sent anywhere else.
+The open-source DecisionTrace is a single-person tool. This server listens on the loopback
+interface only, answers only requests that come from this machine and name it in the
+``Host`` header, and has no tokens or shared URLs. It is not a server for a team: for that,
+see the Liquicent team version (``docs/teams.md``).
 
-Authentication is a shared token, accepted two ways:
-
-* ``Authorization: Bearer <token>`` on ``/mcp`` — for clients that can send a header
-  (Claude Code, SDK agents);
-* a secret URL, ``/t/<token>/mcp`` — for connector UIs that only take a URL.
-
-``/healthz`` answers ``ok`` without a token and returns no data. Access logs are off by
-default so the secret URL is never written to a log.
+``/healthz`` answers ``ok`` and returns no data.
 """
 
 from __future__ import annotations
 
-import hmac
-import os
-import secrets
 from collections.abc import Awaitable, Callable, MutableMapping
 from typing import Any
 
 from mcp.server.transport_security import TransportSecuritySettings
 
+from decisiontrace.local import TEAMS_HINT, is_loopback
 from decisiontrace.mcp_server import TOOLS, build_server
 
 Scope = MutableMapping[str, Any]
@@ -32,107 +25,55 @@ Receive = Callable[[], Awaitable[Message]]
 Send = Callable[[Message], Awaitable[None]]
 ASGIApp = Callable[[Scope, Receive, Send], Awaitable[None]]
 
-LOOPBACK = {"127.0.0.1", "::1", "localhost"}
-MIN_TOKEN = 24
-TOKEN_ENV = "DT_MCP_TOKEN"
+LOCAL_HOST_HEADERS = ["127.0.0.1:*", "localhost:*", "[::1]:*", "127.0.0.1", "localhost", "[::1]"]
 
 
 class ServeError(ValueError):
     pass
 
 
-def new_token() -> str:
-    return secrets.token_urlsafe(32)
-
-
-async def _plain(
-    send: Send, status: int, body: bytes, extra: list[tuple[bytes, bytes]] | None = None
-) -> None:
+async def _plain(send: Send, status: int, body: bytes) -> None:
     headers = [
         (b"content-type", b"text/plain; charset=utf-8"),
         (b"content-length", str(len(body)).encode()),
     ]
-    await send(
-        {"type": "http.response.start", "status": status, "headers": headers + (extra or [])}
-    )
+    await send({"type": "http.response.start", "status": status, "headers": headers})
     await send({"type": "http.response.body", "body": body})
 
 
-def guard(app: ASGIApp, token: str | None, path: str = "/mcp") -> ASGIApp:
-    """Health check, then token check (header or secret path), then the MCP app."""
-    expected_header = f"Bearer {token}".encode() if token else None
-    secret_prefix = f"/t/{token}" if token else None
+def local_only(app: ASGIApp) -> ASGIApp:
+    """Health check, then refuse any request whose peer is not this machine."""
 
     async def wrapped(scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await app(scope, receive, send)  # lifespan
             return
-        req_path: str = scope.get("path", "")
-        if req_path == "/healthz":
+        if scope.get("path", "") == "/healthz":
             await _plain(send, 200, b"ok")
             return
-        if token is None:
-            await app(scope, receive, send)
+        client = scope.get("client")
+        if not client or not is_loopback(client[0]):
+            await _plain(send, 403, b"DecisionTrace answers requests from this machine only")
             return
-        if (
-            secret_prefix
-            and req_path.startswith(secret_prefix + "/")
-            and hmac.compare_digest(req_path[: len(secret_prefix)].encode(), secret_prefix.encode())
-        ):
-            inner = dict(scope)
-            inner["path"] = req_path[len(secret_prefix) :]
-            inner["raw_path"] = inner["path"].encode()
-            await app(inner, receive, send)
-            return
-        given = b""
-        for name, value in scope.get("headers", []):
-            if name.lower() == b"authorization":
-                given = value
-        if (
-            expected_header
-            and req_path.startswith(path)
-            and hmac.compare_digest(given, expected_header)
-        ):
-            await app(scope, receive, send)
-            return
-        await _plain(
-            send, 401, b"unauthorized", [(b"www-authenticate", b'Bearer realm="decisiontrace"')]
-        )
+        await app(scope, receive, send)
 
     return wrapped
 
 
 def build_app(
-    token: str | None,
     tools: tuple[str, ...] | list[str] = TOOLS,
     client_name: str = "mcp-http",
     host: str = "127.0.0.1",
-    allowed_hosts: list[str] | None = None,
 ) -> ASGIApp:
-    """The guarded ASGI app. Raises ServeError for an unsafe configuration."""
-    if token is not None and len(token) < MIN_TOKEN:
+    """The local-only ASGI app. Raises ServeError for any address other than loopback."""
+    if not is_loopback(host):
         raise ServeError(
-            f"token too short: use at least {MIN_TOKEN} characters (`dt mcp --new-token`)"
+            f"refusing to listen on {host}: only this machine is allowed. {TEAMS_HINT}"
         )
-    if token is None and host not in LOOPBACK:
-        raise ServeError(
-            f"refusing to listen on {host} without a token: set {TOKEN_ENV} (or --token), "
-            "and put TLS in front"
-        )
-    server = build_server(tools=tuple(tools), client_name=client_name, local_user=False)
-    if allowed_hosts:
-        security = TransportSecuritySettings(
-            enable_dns_rebinding_protection=True, allowed_hosts=allowed_hosts
-        )
-    elif host in LOOPBACK and token is None:
-        security = TransportSecuritySettings(
-            enable_dns_rebinding_protection=True,
-            allowed_hosts=["127.0.0.1:*", "localhost:*", "[::1]:*"],
-        )
-    else:
-        # behind a reverse proxy the Host header is the public name; the token already stops
-        # a rebinding page (it cannot know the token)
-        security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+    server = build_server(tools=tuple(tools), client_name=client_name, local_user=True)
+    security = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True, allowed_hosts=LOCAL_HOST_HEADERS
+    )
     inner = server.streamable_http_app(
         streamable_http_path="/mcp",
         json_response=True,
@@ -140,23 +81,17 @@ def build_app(
         transport_security=security,
         host=host,
     )
-    return guard(inner, token)
+    return local_only(inner)
 
 
 def serve(
     host: str = "127.0.0.1",
     port: int = 8765,
-    token: str | None = None,
     tools: tuple[str, ...] | list[str] = TOOLS,
     client_name: str = "mcp-http",
-    allowed_hosts: list[str] | None = None,
-    access_log: bool = False,
 ) -> None:
     import uvicorn
 
-    app = build_app(
-        token or os.environ.get(TOKEN_ENV) or None, tools, client_name, host, allowed_hosts
-    )
-    uvicorn.run(
-        app, host=host, port=port, access_log=access_log, log_level="info", proxy_headers=True
-    )
+    app = build_app(tools, client_name, host)
+    # proxy_headers off: the peer address must be the socket's own, never a forwarded header.
+    uvicorn.run(app, host=host, port=port, access_log=False, log_level="info", proxy_headers=False)

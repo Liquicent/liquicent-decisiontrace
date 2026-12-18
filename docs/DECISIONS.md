@@ -54,3 +54,12 @@ Design 2.0; also the privacy line enterprises will ask about first.)
 
 Phase 0 starts 16 Oct instead of 19 Oct. Every extra week of dogfood traces improves the
 Phase 4 golden set.
+
+## D7 — One person, one machine (2026-12-18)
+
+The open-source DecisionTrace serves one person on one machine. Every listener binds to a
+loopback address and answers this machine only; there are no tokens, accounts or shared
+URLs. The shared MCP server (`dt mcp --http` with a token, `deploy/self-hosted-mcp/`) is
+removed after 0.1.2, and team features (shared store, per-person sign-in, dashboard, audit
+views, workspace connectors) live only in Liquicent's team version, in a separate closed
+repository. Released versions keep Apache-2.0.

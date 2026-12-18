@@ -569,7 +569,7 @@ def eval_golden(
 def ingest_otel(
     port: Annotated[int, typer.Option(help="OTLP/HTTP port to listen on")] = 4318,
     host: Annotated[
-        str, typer.Option(help="Interface (keep 127.0.0.1 unless you mean it)")
+        str, typer.Option(help="Loopback address to listen on (127.0.0.1, ::1, localhost)")
     ] = "127.0.0.1",
     file: Annotated[
         list[Path] | None, typer.Option("--file", "-f", help="Ingest OTLP JSON file(s) and exit")
@@ -608,6 +608,12 @@ def ingest_otel(
             added = store_decisions(store, decisions_from_spans(spans, config.namespace))
         typer.echo(f"{added} decisions from {len(spans)} spans")
         return
+    from decisiontrace.local import require_loopback
+
+    try:
+        require_loopback(host)
+    except ValueError as exc:
+        _fail(str(exc))
     buffer = Buffer(lambda: Store.open(config), config.namespace, settle)
     server = make_server(buffer, host, port)
     stop = threading.Event()
@@ -767,56 +773,47 @@ def mcp(
         ),
     ] = None,
     http: Annotated[
-        bool, typer.Option("--http", help="Serve over HTTP for a team (self-hosted)")
+        bool, typer.Option("--http", help="Serve over HTTP on this machine (localhost only)")
     ] = False,
-    host: Annotated[str, typer.Option(help="HTTP: interface to listen on")] = "127.0.0.1",
+    host: Annotated[
+        str, typer.Option(help="HTTP: loopback address to listen on (127.0.0.1, ::1, localhost)")
+    ] = "127.0.0.1",
     port: Annotated[int, typer.Option(help="HTTP: port")] = 8765,
-    token: Annotated[
-        str | None,
-        typer.Option(envvar="DT_MCP_TOKEN", help="HTTP: shared token (required off localhost)"),
-    ] = None,
     tools: Annotated[
         str, typer.Option(help="HTTP: tools to expose, comma-separated")
     ] = "record,recall,outcome",
     client_name: Annotated[
         str, typer.Option(help="HTTP: client name stored on each decision")
     ] = "mcp-http",
-    allowed_host: Annotated[
-        list[str] | None,
-        typer.Option(help="HTTP: accepted Host header(s), e.g. dt.acme.com (repeatable)"),
-    ] = None,
-    access_log: Annotated[
-        bool, typer.Option(help="HTTP: log requests (may log a secret URL)")
-    ] = False,
-    new_token: Annotated[
-        bool, typer.Option("--new-token", help="Print a new random token and exit")
-    ] = False,
+    # Removed after 0.1.2 with the shared server; kept hidden so old commands fail with a reason.
+    token: Annotated[str | None, typer.Option(hidden=True)] = None,
+    allowed_host: Annotated[list[str] | None, typer.Option(hidden=True)] = None,
+    access_log: Annotated[bool, typer.Option(hidden=True)] = False,
+    new_token: Annotated[bool, typer.Option("--new-token", hidden=True)] = False,
 ) -> None:
-    """Run the MCP server: local (stdio), or self-hosted over HTTP with --http."""
-    if new_token:
-        from decisiontrace.mcp_http import new_token as make_token
+    """Run the MCP server: local (stdio), or over HTTP on this machine with --http."""
+    from decisiontrace.local import TEAMS_HINT
 
-        typer.echo(make_token())
-        return
+    if new_token or token or allowed_host or access_log:
+        _fail(
+            "--token, --new-token, --allowed-host and --access-log were removed with the shared "
+            f"server. {TEAMS_HINT}"
+        )
     if http:
         from decisiontrace.mcp_http import build_app
         from decisiontrace.mcp_http import serve as serve_http
 
         chosen = [t.strip() for t in tools.split(",") if t.strip()]
         try:
-            build_app(token, chosen, client_name, host, allowed_host)  # validate before binding
+            build_app(chosen, client_name, host)  # validate before binding
         except ValueError as exc:
             _fail(str(exc))
         typer.echo(
             f"DecisionTrace MCP on http://{host}:{port}/mcp · tools: {', '.join(chosen)} · "
-            + (
-                "token required (header, or secret URL /t/<token>/mcp)"
-                if token
-                else "no token (localhost only)"
-            ),
+            "this machine only",
             err=True,
         )
-        serve_http(host, port, token, chosen, client_name, allowed_host, access_log)
+        serve_http(host, port, chosen, client_name)
         return
     if config_for:
         from decisiontrace.adapters.mcp.clients import snippet

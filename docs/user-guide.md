@@ -6,7 +6,7 @@ options that were rejected, who approved, and what happened afterwards. Everythi
 on your machine in a local file. There is no account and no server.
 
 This page walks through the whole lifecycle: install, record, recall, record outcomes,
-count verified work, keep the store trustworthy, and share one server with a team.
+count verified work and keep the store trustworthy.
 
 ## 1. Install
 
@@ -37,7 +37,6 @@ Pick the tool you already use:
 | Cursor | `dt install cursor` | The same, for Cursor |
 | Your own Python agent | `client = dt.wrap(anthropic.Anthropic())` | Each tool-use loop becomes one decision; `openai.OpenAI()` and the async clients work too |
 | An agent already traced with OpenTelemetry | `dt ingest-otel` | GenAI spans become decisions, with no code change |
-| A team on Claude.ai, ChatGPT or Claude Code | A self-hosted server | One connector URL for everyone; see [section 7](#7-teams-one-shared-server) |
 
 For step-by-step setup of each way, see [Use DecisionTrace with your AI agents](agents.md).
 
@@ -152,27 +151,11 @@ dt validate records.jsonl          # check records against the schema without st
 
 See [Privacy & security](privacy.md).
 
-## 7. Teams: one shared server
+## 7. Teams
 
-Run one DecisionTrace server; Claude.ai, ChatGPT, Claude Code and your agents connect to it.
-
-```bash
-export DT_MCP_TOKEN=$(dt mcp --new-token)        # keep it in your secret store
-DT_HOME=/srv/decisiontrace dt mcp --http --host 0.0.0.0 --port 8765 --allowed-host dt.yourco.com
-```
-
-Or use the Docker setup in `deploy/self-hosted-mcp/`: copy `.env.example` to `.env`, set
-your host and token, then `docker compose up -d --build` (Caddy obtains the HTTPS
-certificate).
-
-| Tool | Setup |
-|---|---|
-| Claude.ai (an owner adds it for the organisation) | Custom connector: `https://dt.yourco.com/t/<token>/mcp` |
-| ChatGPT business workspace | An admin adds a custom MCP connector at the same URL |
-| Claude Code | `claude mcp add --transport http decisiontrace https://dt.yourco.com/mcp --header "Authorization: Bearer $DT_MCP_TOKEN"` |
-
-The server must be reachable over HTTPS from the internet: connectors call it from the AI
-provider's cloud. Full guide: [Self-hosted MCP](adapters/self-hosted-mcp.md).
+DecisionTrace runs for one person on one machine: your own store, with no accounts and no
+shared server. To share decisions across a team, see
+[DecisionTrace for teams](teams.md).
 
 ## 8. Try it without any setup
 

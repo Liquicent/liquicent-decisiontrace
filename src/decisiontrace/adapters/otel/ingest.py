@@ -29,6 +29,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
 from decisiontrace.ids import stable_ulid
+from decisiontrace.local import is_loopback, require_loopback
 from decisiontrace.model import SCHEMA_VERSION
 from decisiontrace.recorder import clip, person, sha
 
@@ -325,8 +326,15 @@ class Buffer:
 
 
 def make_server(buffer: Buffer, host: str = "127.0.0.1", port: int = 4318) -> ThreadingHTTPServer:
+    """OTLP/HTTP receiver on a loopback address; requests from other machines get 403."""
+    require_loopback(host)
+
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:
+            if not is_loopback(self.client_address[0]):
+                self.send_response(403)
+                self.end_headers()
+                return
             if self.path.rstrip("/") != "/v1/traces":
                 self.send_response(404)
                 self.end_headers()
