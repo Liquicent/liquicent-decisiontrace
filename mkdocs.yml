@@ -36,7 +36,6 @@ nav:
       - MCP (Claude Desktop, Cursor): adapters/mcp.md
       - Anthropic & OpenAI SDKs: adapters/sdk.md
       - OpenTelemetry: adapters/otel.md
-      - Self-hosted MCP (teams): adapters/self-hosted-mcp.md
   - Recall (why, similar, ask): recall.md
   - Outcome detection: outcomes.md
   - Verified work units: vwu.md
@@ -44,3 +43,4 @@ nav:
   - Schema reference: schema.md
   - Privacy & security: privacy.md
   - What's out of scope: out-of-scope.md
+  - DecisionTrace for teams: teams.md

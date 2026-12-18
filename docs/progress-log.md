@@ -469,3 +469,22 @@ Liquicent (phase 3) start in private repos and read this store.
 - README gets a short "Use it with your AI agents" section; docs nav, home page and user
   guide link to the page. No code changed.
 - Waiting on Praveen: review and merge.
+
+
+## 2026-12-18 — One person, one machine
+
+- Praveen's call: the open-source version must not serve a team. `dt mcp --http` now binds
+  to loopback only, refuses other `--host` values, answers only loopback peers with a local
+  `Host` header (proxy headers ignored), and records under the local user. `--token`,
+  `--new-token`, `--allowed-host`, `--access-log` and the `/t/<token>/mcp` URL are gone
+  (hidden options stop with a message). `dt ingest-otel` and `make_server` are loopback-only
+  too; requests from other peers get 403.
+- New `decisiontrace.local` (`is_loopback`, `require_loopback`, `TEAMS_HINT`).
+- Deleted `deploy/self-hosted-mcp/`. New `docs/teams.md` (booking link, liquicent.com, no
+  prices); `docs/adapters/self-hosted-mcp.md` kept as a short "removed" note so links from
+  the 0.1.2 PyPI README still land somewhere. README, user guide, agents, MCP, OTel, CLI,
+  out-of-scope, Upgrading, CHANGELOG and DECISIONS (D7) updated.
+- Unaffected: stdio MCP, MCP Registry (`server.json` is stdio), root Dockerfile (stdio),
+  Glama, Claude Code plugin, SDKs.
+- Waiting on Praveen: review and merge; choose the next version number (suggest 0.2.0, as
+  it removes options).

@@ -11,7 +11,7 @@ selects the store directory (default `~/.decisiontrace`).
 | `dt install` | Start recording: claude-code (hooks + MCP server; `--no-mcp` for hooks only), or claude-desktop / cursor (MCP server). `--scope user\|project\|local` for Claude Code. Decisions are logged automatically from the next session, with no prompt to add. |
 | `dt uninstall` | Stop recording (recorded decisions are kept). For Claude Code, removes the hooks and the MCP server entry. |
 | `dt auto` | Show, or turn `on` / `off`, automatic decision logging (on by default): clients are asked to log decisions with rules, exceptions and approvals on their own. `DT_AUTO_RECORD=0\|1` in the environment wins. Hooks keep recording tool calls either way. |
-| `dt mcp` | Run the local MCP server (stdio), print client setup with `--config claude-desktop\|cursor\|claude-code`, or serve a team over HTTP with `--http` ([self-hosted MCP](adapters/self-hosted-mcp.md)); `--new-token` prints a token. |
+| `dt mcp` | Run the local MCP server (stdio), print client setup with `--config claude-desktop\|cursor\|claude-code`, or serve over HTTP on this machine only with `--http` ([local HTTP](adapters/mcp.md#local-http)). |
 | `dt ingest-otel` | Receive OpenTelemetry GenAI spans (OTLP/HTTP on port 4318), or `--file` OTLP JSON. |
 | `dt append` | Validate, redact and append records from `.json` / `.jsonl` files (all or nothing). |
 | `dt drain` | Move queued Claude Code hook events into the store now (normally automatic). |

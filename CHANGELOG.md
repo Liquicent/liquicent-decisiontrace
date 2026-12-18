@@ -6,6 +6,28 @@ All notable changes to this project are documented here. The schema has its own 
 
 ## Unreleased
 
+### One person, one machine
+
+The open-source DecisionTrace now runs for one person on one machine. Sharing decisions
+across a team moves to the Liquicent team version ([DecisionTrace for teams](docs/teams.md)).
+
+- **Removed:** the shared MCP server. `dt mcp --http` no longer takes `--token`,
+  `--new-token`, `--allowed-host` or `--access-log` (they now stop with a message), the
+  secret URL `/t/<token>/mcp` is gone, and `deploy/self-hosted-mcp/` (Docker, Caddy) is
+  deleted. Claude.ai and ChatGPT workspace connectors are no longer supported here.
+- **Changed:** `dt mcp --http` listens on a loopback address only (`127.0.0.1`, `::1`,
+  `localhost`), refuses any other `--host`, answers only requests from this machine and
+  only with a local `Host` header, and records decisions under your own user like the stdio
+  server.
+- **Changed:** `dt ingest-otel` likewise listens on this machine only and refuses
+  `--host 0.0.0.0` or any other non-loopback address. `--file` is unchanged.
+- **Unchanged:** stdio MCP (`dt mcp`, `uvx liquicent-decisiontrace`), the Claude Code hooks
+  and plugin, `dt install claude-desktop|cursor`, the SDK wrappers, the Docker image for MCP
+  directories, the MCP Registry entry, and every recorded decision.
+- Docs: new [DecisionTrace for teams](docs/teams.md) page; the self-hosted MCP guide is
+  replaced by a short note; README, user guide, agents guide, MCP, OpenTelemetry and CLI
+  pages updated. [Upgrading](docs/upgrading.md) has the steps.
+
 - Docs: new page, [Use DecisionTrace with your AI agents](docs/agents.md), with the three
   ways to connect an agent (SDK wrapper, OpenTelemetry traces, Claude Code / Claude Desktop /
   Cursor) and how several agents share one store. Linked from the README, home page and user

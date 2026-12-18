@@ -20,7 +20,7 @@ There are three ways to connect an agent. Pick the one that matches how your age
 | It is already running and sends OpenTelemetry traces | [2. Send its traces to DecisionTrace](#2-agents-that-are-already-running) | None, only a setting | [OpenTelemetry](adapters/otel.md) |
 | It runs inside Claude Code | [3. Install the add-on](#claude-code) | None | [Claude Code](adapters/claude-code.md) |
 | It runs inside Claude Desktop, Cursor or another MCP client | [3. Add the MCP server](#claude-desktop-cursor-and-other-mcp-clients) | None | [MCP](adapters/mcp.md) |
-| Several agents or a whole team should share one store | [A shared server](#several-agents-one-store) | Depends on the way above | [Self-hosted MCP](adapters/self-hosted-mcp.md) |
+| Several agents on one machine should share one store | [One store](#several-agents-one-store) | Depends on the way above | [This page](#several-agents-one-store) |
 
 All three start the same way:
 
@@ -124,8 +124,9 @@ dt ingest-otel                                 # listens on http://127.0.0.1:431
 ```
 
 Use `--port` to pick another port. Keep it running as a service, the way you run other
-long-lived processes. The receiver has no token, so if agents on other machines send to
-it, use `--host` only on a private network.
+long-lived processes. The receiver listens on this machine only, so run it where the agent
+runs. Agents on several machines sharing one store is what
+[DecisionTrace for teams](teams.md) is for.
 
 **Step 2.** Point the agent's exporter at it, then restart the agent:
 
@@ -206,9 +207,8 @@ what was recorded.
   (for example `DT_HOME=/srv/decisiontrace`). Several processes can write to it at once.
 - **Agents that send OpenTelemetry traces.** Send them all to one `dt ingest-otel`. Each
   record keeps the agent's name from `gen_ai.agent.name`.
-- **A team, or Claude.ai and ChatGPT workspaces.** Run `dt mcp --http` on your own server,
-  with a token, and connect Claude.ai, ChatGPT, Claude Code and your own MCP agents to it.
-  Setup, Docker and security: [Self-hosted MCP](adapters/self-hosted-mcp.md).
+- **A team, or agents on several machines.** The open-source version runs on one machine
+  only. See [DecisionTrace for teams](teams.md).
 
 Give each agent its own name (`agent=` in the SDK, `gen_ai.agent.name` in traces) so its
 decisions are easy to find later.

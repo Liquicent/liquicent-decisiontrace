@@ -223,3 +223,10 @@ def test_real_otlp_protobuf_exporter(config: Any) -> None:
     assert d.policies and d.policies[0].result == "fail"
     assert d.actor_time.session_id == "conv-42"
     assert b"secret customer text" not in raw
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "192.168.1.20", "collector.acme.com"])
+def test_receiver_listens_on_this_machine_only(config: Any, host: str) -> None:
+    buffer = Buffer(lambda: Store.open(config), "local", settle_seconds=0)
+    with pytest.raises(ValueError, match="only this machine"):
+        make_server(buffer, host=host, port=0)
