@@ -16,7 +16,7 @@
         <link rel="prev" href="../sdk/">
       
       
-        <link rel="next" href="../self-hosted-mcp/">
+        <link rel="next" href="../../recall/">
       
       
         
@@ -589,34 +589,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -813,6 +785,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -860,6 +859,9 @@ exporter at DecisionTrace:</p>
 <p>OTLP/HTTP JSON works out of the box; protobuf (the default for most exporters) needs
 <code>pip install 'liquicent-decisiontrace[otel]'</code>. Files from a collector's file exporter:
 <code>dt ingest-otel --file spans.json</code>. Re-ingesting the same spans never duplicates.</p>
+<p>The receiver listens on this machine only (<code>--host</code> takes <code>127.0.0.1</code>, <code>::1</code> or
+<code>localhost</code>), so run it where the agent runs. For agents on several machines sharing one
+store, see <a href="../../teams/">DecisionTrace for teams</a>.</p>
 <table>
 <thead>
 <tr>

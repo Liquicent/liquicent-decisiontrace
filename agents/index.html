@@ -757,34 +757,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adapters/self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -969,6 +941,33 @@
     
   
     What's out of scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
   
 
     
@@ -1211,10 +1210,10 @@ stored.</p>
 <td><a href="../adapters/mcp/">MCP</a></td>
 </tr>
 <tr>
-<td>Several agents or a whole team should share one store</td>
-<td><a href="#several-agents-one-store">A shared server</a></td>
+<td>Several agents on one machine should share one store</td>
+<td><a href="#several-agents-one-store">One store</a></td>
 <td>Depends on the way above</td>
-<td><a href="../adapters/self-hosted-mcp/">Self-hosted MCP</a></td>
+<td><a href="#several-agents-one-store">This page</a></td>
 </tr>
 </tbody>
 </table>
@@ -1316,8 +1315,9 @@ DecisionTrace.</p>
 dt<span class="w"> </span>ingest-otel<span class="w">                                 </span><span class="c1"># listens on http://127.0.0.1:4318/v1/traces</span>
 </code></pre></div>
 <p>Use <code>--port</code> to pick another port. Keep it running as a service, the way you run other
-long-lived processes. The receiver has no token, so if agents on other machines send to
-it, use <code>--host</code> only on a private network.</p>
+long-lived processes. The receiver listens on this machine only, so run it where the agent
+runs. Agents on several machines sharing one store is what
+<a href="../teams/">DecisionTrace for teams</a> is for.</p>
 <p><strong>Step 2.</strong> Point the agent's exporter at it, then restart the agent:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="o">=</span>http://localhost:4318
 </code></pre></div>
@@ -1375,9 +1375,8 @@ what was recorded.</p>
   (for example <code>DT_HOME=/srv/decisiontrace</code>). Several processes can write to it at once.</li>
 <li><strong>Agents that send OpenTelemetry traces.</strong> Send them all to one <code>dt ingest-otel</code>. Each
   record keeps the agent's name from <code>gen_ai.agent.name</code>.</li>
-<li><strong>A team, or Claude.ai and ChatGPT workspaces.</strong> Run <code>dt mcp --http</code> on your own server,
-  with a token, and connect Claude.ai, ChatGPT, Claude Code and your own MCP agents to it.
-  Setup, Docker and security: <a href="../adapters/self-hosted-mcp/">Self-hosted MCP</a>.</li>
+<li><strong>A team, or agents on several machines.</strong> The open-source version runs on one machine
+  only. See <a href="../teams/">DecisionTrace for teams</a>.</li>
 </ul>
 <p>Give each agent its own name (<code>agent=</code> in the SDK, <code>gen_ai.agent.name</code> in traces) so its
 decisions are easy to find later.</p>

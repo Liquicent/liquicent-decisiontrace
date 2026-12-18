@@ -583,6 +583,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#local-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -635,34 +646,6 @@
     
   
     OpenTelemetry
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
   
 
     
@@ -872,6 +855,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -914,6 +924,17 @@
     <span class="md-ellipsis">
       
         Example recall result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local HTTP
       
     </span>
   </a>
@@ -1011,7 +1032,15 @@ once), because <code>uvx</code> otherwise keeps using the version it cached. See
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>For a team, or for Claude.ai and ChatGPT workspace connectors, run the same tools on your own server: <a href="../self-hosted-mcp/">self-hosted MCP</a>.</p>
+<h2 id="local-http">Local HTTP<a class="headerlink" href="#local-http" title="Permanent link">&para;</a></h2>
+<p>Some MCP clients on your machine speak HTTP instead of stdio. For them, run the same tools
+over HTTP on this machine only:</p>
+<div class="highlight"><pre><span></span><code>dt<span class="w"> </span>mcp<span class="w"> </span>--http<span class="w">                      </span><span class="c1"># http://127.0.0.1:8765/mcp</span>
+dt<span class="w"> </span>mcp<span class="w"> </span>--http<span class="w"> </span>--port<span class="w"> </span><span class="m">9000</span><span class="w"> </span>--tools<span class="w"> </span>record,outcome
+</code></pre></div>
+<p>It listens on a loopback address only (<code>127.0.0.1</code>, <code>::1</code> or <code>localhost</code>), answers requests
+from this machine only, and needs no token. It refuses any other address. To share decisions
+across a team, see <a href="../../teams/">DecisionTrace for teams</a>.</p>
 
 
 

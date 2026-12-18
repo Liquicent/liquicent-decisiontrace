@@ -426,6 +426,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#after-012-one-person-on-one-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After 0.1.2 (one person on one machine)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#to-012-long-requests-kept-whole" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -657,34 +668,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adapters/self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -881,6 +864,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -906,6 +916,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#after-012-one-person-on-one-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After 0.1.2 (one person on one machine)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#to-012-long-requests-kept-whole" class="md-nav__link">
@@ -963,6 +984,46 @@
 <h1 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h1>
 <p>Upgrading never touches your recorded decisions: the store is append-only and every
 version reads it as it is. What you need to do depends on how you set DecisionTrace up.</p>
+<h2 id="after-012-one-person-on-one-machine">After 0.1.2 (one person on one machine)<a class="headerlink" href="#after-012-one-person-on-one-machine" title="Permanent link">&para;</a></h2>
+<p>The next release makes the open-source DecisionTrace a tool for one person on one machine.
+Your recorded decisions are not touched. Most setups need nothing:</p>
+<table>
+<thead>
+<tr>
+<th>You set it up with</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dt install claude-code</code>, the plugin, <code>dt install claude-desktop</code> or <code>cursor</code>, <code>uvx liquicent-decisiontrace</code>, the SDK wrappers</td>
+<td>Nothing beyond the usual upgrade</td>
+</tr>
+<tr>
+<td><code>dt ingest-otel</code> on this machine (the default <code>127.0.0.1</code>)</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>dt ingest-otel --host 0.0.0.0</code> (or another address) so agents on other machines can send to it</td>
+<td>Run a receiver on each machine where agents run, or move to <a href="../teams/">DecisionTrace for teams</a></td>
+</tr>
+<tr>
+<td><code>dt mcp --http</code> on this machine without a token</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>dt mcp --http --token ...</code>, <code>DT_MCP_TOKEN</code>, or the Docker setup in <code>deploy/self-hosted-mcp/</code></td>
+<td>That shared server is removed. Stay on 0.1.2 for now, and see <a href="../teams/">DecisionTrace for teams</a></td>
+</tr>
+<tr>
+<td>A Claude.ai or ChatGPT workspace connector pointing at your server</td>
+<td>No longer supported here: see <a href="../teams/">DecisionTrace for teams</a></td>
+</tr>
+</tbody>
+</table>
+<p>Before you move a shared server's store anywhere, <code>dt export -o export.jsonl</code> (with that
+server's <code>DT_HOME</code>) writes every record to one file. Released versions up to 0.1.2 stay
+available on PyPI under Apache-2.0.</p>
 <h2 id="to-012-long-requests-kept-whole">To 0.1.2 (long requests kept whole)<a class="headerlink" href="#to-012-long-requests-kept-whole" title="Permanent link">&para;</a></h2>
 <p>0.1.2 keeps a long request whole instead of cutting it at 400 characters, and files a
 Claude Code turn under the decision Claude logged in it.</p>

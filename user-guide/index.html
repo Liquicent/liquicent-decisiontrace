@@ -455,10 +455,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-teams-one-shared-server" class="md-nav__link">
+  <a href="#7-teams" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Teams: one shared server
+        7. Teams
       
     </span>
   </a>
@@ -740,34 +740,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adapters/self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -964,6 +936,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1074,10 +1073,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-teams-one-shared-server" class="md-nav__link">
+  <a href="#7-teams" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Teams: one shared server
+        7. Teams
       
     </span>
   </a>
@@ -1132,7 +1131,7 @@ what was asked, which rules passed or failed, the exceptions and who granted the
 options that were rejected, who approved, and what happened afterwards. Everything stays
 on your machine in a local file. There is no account and no server.</p>
 <p>This page walks through the whole lifecycle: install, record, recall, record outcomes,
-count verified work, keep the store trustworthy, and share one server with a team.</p>
+count verified work and keep the store trustworthy.</p>
 <h2 id="1-install">1. Install<a class="headerlink" href="#1-install" title="Permanent link">&para;</a></h2>
 <p>You need Python 3.11 or newer.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>pipx<span class="w">          </span><span class="c1"># macOS: brew install pipx</span>
@@ -1181,11 +1180,6 @@ is not enough.</p>
 <td>An agent already traced with OpenTelemetry</td>
 <td><code>dt ingest-otel</code></td>
 <td>GenAI spans become decisions, with no code change</td>
-</tr>
-<tr>
-<td>A team on Claude.ai, ChatGPT or Claude Code</td>
-<td>A self-hosted server</td>
-<td>One connector URL for everyone; see <a href="#7-teams-one-shared-server">section 7</a></td>
 </tr>
 </tbody>
 </table>
@@ -1270,38 +1264,10 @@ dt<span class="w"> </span>validate<span class="w"> </span>records.jsonl<span cla
 <li><code>dt verify</code> prints the head hash: save it somewhere you trust to anchor the chain.</li>
 </ul>
 <p>See <a href="../privacy/">Privacy &amp; security</a>.</p>
-<h2 id="7-teams-one-shared-server">7. Teams: one shared server<a class="headerlink" href="#7-teams-one-shared-server" title="Permanent link">&para;</a></h2>
-<p>Run one DecisionTrace server; Claude.ai, ChatGPT, Claude Code and your agents connect to it.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DT_MCP_TOKEN</span><span class="o">=</span><span class="k">$(</span>dt<span class="w"> </span>mcp<span class="w"> </span>--new-token<span class="k">)</span><span class="w">        </span><span class="c1"># keep it in your secret store</span>
-<span class="nv">DT_HOME</span><span class="o">=</span>/srv/decisiontrace<span class="w"> </span>dt<span class="w"> </span>mcp<span class="w"> </span>--http<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span><span class="w"> </span>--allowed-host<span class="w"> </span>dt.yourco.com
-</code></pre></div>
-<p>Or use the Docker setup in <code>deploy/self-hosted-mcp/</code>: copy <code>.env.example</code> to <code>.env</code>, set
-your host and token, then <code>docker compose up -d --build</code> (Caddy obtains the HTTPS
-certificate).</p>
-<table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Setup</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Claude.ai (an owner adds it for the organisation)</td>
-<td>Custom connector: <code>https://dt.yourco.com/t/&lt;token&gt;/mcp</code></td>
-</tr>
-<tr>
-<td>ChatGPT business workspace</td>
-<td>An admin adds a custom MCP connector at the same URL</td>
-</tr>
-<tr>
-<td>Claude Code</td>
-<td><code>claude mcp add --transport http decisiontrace https://dt.yourco.com/mcp --header "Authorization: Bearer $DT_MCP_TOKEN"</code></td>
-</tr>
-</tbody>
-</table>
-<p>The server must be reachable over HTTPS from the internet: connectors call it from the AI
-provider's cloud. Full guide: <a href="../adapters/self-hosted-mcp/">Self-hosted MCP</a>.</p>
+<h2 id="7-teams">7. Teams<a class="headerlink" href="#7-teams" title="Permanent link">&para;</a></h2>
+<p>DecisionTrace runs for one person on one machine: your own store, with no accounts and no
+shared server. To share decisions across a team, see
+<a href="../teams/">DecisionTrace for teams</a>.</p>
 <h2 id="8-try-it-without-any-setup">8. Try it without any setup<a class="headerlink" href="#8-try-it-without-any-setup" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Liquicent/liquicent-decisiontrace<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>liquicent-decisiontrace
 uv<span class="w"> </span>sync

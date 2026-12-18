@@ -16,6 +16,8 @@
         <link rel="prev" href="../privacy/">
       
       
+        <link rel="next" href="../teams/">
+      
       
         
       
@@ -575,34 +577,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adapters/self-hosted-mcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-hosted MCP (teams)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -809,6 +783,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DecisionTrace for teams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -853,7 +854,9 @@
 <li><strong>Enforce anything.</strong> No gateway, proxy or policy engine. Your code, your permission rules
   and your policy engine decide; DecisionTrace records what they decided. (Authority
   Envelope checks are recorded, not enforced.)</li>
-<li><strong>Run as a hosted service</strong> or sync between machines.</li>
+<li><strong>Run as a hosted service</strong>, serve a team from one shared store, or sync between machines.
+  Every listener (<code>dt mcp --http</code>, <code>dt ingest-otel</code>) answers this machine only. See
+  <a href="../teams/">DecisionTrace for teams</a>.</li>
 <li><strong>Score trust or route work</strong> (TrustRank, WorkRank).</li>
 <li><strong>Build a team-wide decision graph</strong>, auto-approve from precedent, or report on how a
   company's decisions are trending (cost, compounding, approvals per 100 decisions).</li>
