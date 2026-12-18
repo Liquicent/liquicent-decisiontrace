@@ -4,7 +4,10 @@ All notable changes to this project are documented here. The schema has its own 
 (`schema_version`), independent of the package version.
 
 
-## Unreleased
+## 0.2.0 — 2026-12-18
+
+The open-source DecisionTrace becomes a tool for one person on one machine. If you ran the
+shared server, read [Upgrading](docs/upgrading.md) before you upgrade.
 
 ### One person, one machine
 
@@ -28,7 +31,9 @@ across a team moves to the Liquicent team version ([DecisionTrace for teams](doc
   replaced by a short note; README, user guide, agents guide, MCP, OpenTelemetry and CLI
   pages updated. [Upgrading](docs/upgrading.md) has the steps.
 
-- Docs: new page, [Use DecisionTrace with your AI agents](docs/agents.md), with the three
+### Docs
+
+- New page, [Use DecisionTrace with your AI agents](docs/agents.md), with the three
   ways to connect an agent (SDK wrapper, OpenTelemetry traces, Claude Code / Claude Desktop /
   Cursor) and how several agents share one store. Linked from the README, home page and user
   guide.

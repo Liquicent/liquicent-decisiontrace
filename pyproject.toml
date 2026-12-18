@@ -1,6 +1,6 @@
 [project]
 name = "liquicent-decisiontrace"
-version = "0.1.2"
+version = "0.2.0"
 description = "Record why your AI made a decision, at the moment it's made. Local-first, tamper-evident decision traces."
 readme = "README.md"
 license = "Apache-2.0"

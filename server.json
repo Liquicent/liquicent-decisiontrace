@@ -3,7 +3,7 @@
   "name": "io.github.Liquicent/decisiontrace",
   "title": "DecisionTrace",
   "description": "Records why an AI agent was allowed to act, in a local, tamper-evident decision log.",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "websiteUrl": "https://decisiontrace.tech",
   "repository": {
     "url": "https://github.com/Liquicent/liquicent-decisiontrace",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "liquicent-decisiontrace",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

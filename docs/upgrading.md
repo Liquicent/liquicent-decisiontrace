@@ -3,14 +3,16 @@
 Upgrading never touches your recorded decisions: the store is append-only and every
 version reads it as it is. What you need to do depends on how you set DecisionTrace up.
 
-## After 0.1.2 (one person on one machine)
+## To 0.2.0 (one person on one machine)
 
-The next release makes the open-source DecisionTrace a tool for one person on one machine.
-Your recorded decisions are not touched. Most setups need nothing:
+0.2.0 makes the open-source DecisionTrace a tool for one person on one machine. Your
+recorded decisions are not touched. Most setups need only the usual upgrade:
 
 | You set it up with | Do this |
 |---|---|
-| `dt install claude-code`, the plugin, `dt install claude-desktop` or `cursor`, `uvx liquicent-decisiontrace`, the SDK wrappers | Nothing beyond the usual upgrade |
+| `dt install claude-code`, `dt install claude-desktop` or `cursor`, the SDK wrappers | `pipx upgrade liquicent-decisiontrace`, then restart the app |
+| `uvx liquicent-decisiontrace` in an MCP config | With `@latest` in `args`, restart the app; otherwise run `uvx --refresh liquicent-decisiontrace` once |
+| The Claude Code plugin | `/plugin marketplace update decisiontrace`, then update the plugin from `/plugin` (it now pins 0.2.0) |
 | `dt ingest-otel` on this machine (the default `127.0.0.1`) | Nothing |
 | `dt ingest-otel --host 0.0.0.0` (or another address) so agents on other machines can send to it | Run a receiver on each machine where agents run, or move to [DecisionTrace for teams](teams.md) |
 | `dt mcp --http` on this machine without a token | Nothing |
