@@ -27,6 +27,6 @@ so what you record today on your own machine can be brought in later.
 ## Used the shared server before?
 
 Releases up to 0.1.2 included `dt mcp --http` with a shared token and a Docker setup in
-`deploy/self-hosted-mcp/`. They were removed after 0.1.2. Your recorded decisions are not
+`deploy/self-hosted-mcp/`. They were removed in 0.2.0. Your recorded decisions are not
 affected: the store stays where it is, and `dt export` gives you every record. See
-[Upgrading](upgrading.md#after-012-one-person-on-one-machine) for what changed.
+[Upgrading](upgrading.md#to-020-one-person-on-one-machine) for what changed.

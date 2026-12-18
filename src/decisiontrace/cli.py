@@ -785,7 +785,7 @@ def mcp(
     client_name: Annotated[
         str, typer.Option(help="HTTP: client name stored on each decision")
     ] = "mcp-http",
-    # Removed after 0.1.2 with the shared server; kept hidden so old commands fail with a reason.
+    # Removed in 0.2.0 with the shared server; kept hidden so old commands fail with a reason.
     token: Annotated[str | None, typer.Option(hidden=True)] = None,
     allowed_host: Annotated[list[str] | None, typer.Option(hidden=True)] = None,
     access_log: Annotated[bool, typer.Option(hidden=True)] = False,

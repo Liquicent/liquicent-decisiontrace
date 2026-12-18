@@ -488,3 +488,11 @@ Liquicent (phase 3) start in private repos and read this store.
   Glama, Claude Code plugin, SDKs.
 - Waiting on Praveen: review and merge; choose the next version number (suggest 0.2.0, as
   it removes options).
+
+
+## 2026-12-18 — Version 0.2.0
+
+- Bumped to 0.2.0 everywhere (pyproject, uv.lock, server.json, plugin pins, README status);
+  CHANGELOG dated; Upgrading section renamed "To 0.2.0" with per-setup steps.
+- Waiting on Praveen: merge, then publish release v0.2.0 on GitHub (PyPI + MCP Registry),
+  then republish the docs site.
