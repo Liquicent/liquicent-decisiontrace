@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The schema has its own 
 (`schema_version`), independent of the package version.
 
 
+## Unreleased
+
+### Optional sync to DecisionTrace Cloud
+
+- **Added:** `dt login` signs this machine in to DecisionTrace Cloud, the Liquicent team
+  version, with a short code approved in the browser. The token is kept in
+  `cloud-credentials.json` in the store directory, readable by you only. There is no
+  built-in server address: give one with `--server`, `DT_CLOUD_SERVER` or `[cloud] server`
+  in `config.toml`. `https://` is required except for a server on this machine.
+- **Added:** `dt sync` sends the records the server doesn't have yet, oldest first, exactly
+  as `dt export` writes them (with hash-chain fields), in batches of up to 1,000. Safe to
+  run again; `--status` shows what is waiting and the team's usage without sending. When the
+  team's plan pauses uploads it says so, keeps the rest on this machine and exits with 3.
+- **Added:** `dt logout` revokes the machine on the server and deletes the token.
+- Nothing is sent unless you run these. Everything else works offline and signed out, and
+  every listener still answers this machine only. Docs: new
+  [Sync to DecisionTrace Cloud](docs/cloud-sync.md) page, linked from
+  [DecisionTrace for teams](docs/teams.md).
+
 ## 0.2.0 — 2026-12-18
 
 The open-source DecisionTrace becomes a tool for one person on one machine. If you ran the

@@ -40,3 +40,14 @@ selects the store directory (default `~/.decisiontrace`).
 | `dt eval` | Score `dt why` against a hand-checked golden set, or draft one with `--sample N`. |
 | `dt schema` | Print the path of the DecisionTrace JSON Schema. |
 | `dt version` | Show the package and schema versions. |
+
+## DecisionTrace Cloud (optional)
+
+These send records only when you run them. Everything else works offline and without
+signing in. See [Sync to DecisionTrace Cloud](cloud-sync.md).
+
+| Command | What it does |
+|---|---|
+| `dt login` | Sign this machine in to DecisionTrace Cloud, the Liquicent team version: shows a code to approve in the browser and keeps a token in the store directory (readable by you only). `--server ADDRESS`, or `DT_CLOUD_SERVER`, or `[cloud] server` in `config.toml`; there is no built-in address. |
+| `dt sync` | Send the records the server doesn't have yet, oldest first, with their hash-chain fields. Safe to run again. `--status` shows what is waiting and the team's usage without sending; `--batch-size N` (up to 1,000). Exits with 3 when the team's plan pauses uploads; the rest wait on this machine. |
+| `dt logout` | Revoke this machine's sign-in on the server and delete the token. Local records stay. |

@@ -175,7 +175,9 @@ setup and the Collector config.
 | Anything else | `with dt.decision(...) as d:` | [docs/adapters/sdk.md](docs/adapters/sdk.md#without-an-sdk) |
 
 DecisionTrace runs for one person on one machine. For a team sharing one store, with a
-sign-in for each person and a dashboard, see [DecisionTrace for teams](docs/teams.md).
+sign-in for each person and a dashboard, see [DecisionTrace for teams](docs/teams.md). If your
+team already uses it, `dt login` and `dt sync` send your records there
+([Sync to DecisionTrace Cloud](docs/cloud-sync.md)).
 
 ## The record
 
